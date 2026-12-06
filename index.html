@@ -3,146 +3,130 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="description" content="Izi Dev turns business ideas and everyday problems into clear, useful websites and web applications. Explore our work and start a project.">
-<title>Izi Dev — Digital experiences built around your next move</title>
+<meta name="theme-color" content="#f5f4ef">
+<meta name="description" content="Izi Dev designs and develops professional websites and practical web applications for businesses, schools and organisations.">
+<meta property="og:title" content="Izi Dev — Websites and digital solutions built with purpose">
+<meta property="og:description" content="We turn ideas and practical business needs into clear, useful digital experiences.">
+<meta property="og:type" content="website">
+<title>Izi Dev — Websites and digital solutions built with purpose</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<script>try{document.documentElement.dataset.theme=localStorage.getItem('izi-theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
-  <a class="brand" href="#home" aria-label="Izi Dev home"><span class="brand-symbol">i<span>.</span></span><span class="brand-name">izi<span>dev</span></span></a>
-  <nav class="main-nav" id="nav" aria-label="Main navigation">
-    <a href="#services">What we do</a><a href="#work">Selected work</a><a href="#approach">Our approach</a><a href="#about">About</a>
+  <a class="brand" href="#home" aria-label="Izi Dev home"><span class="brand-mark">i<span>.</span></span><span class="brand-word">izi<span>dev</span></span></a>
+  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation"><span></span><span></span></button>
+  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+    <a href="#services">Services</a><a href="#work">Projects</a><a href="#about">About</a><a href="#faq">FAQs</a>
   </nav>
-  <div class="header-actions">
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme"><span></span></button>
-    <a class="header-cta" href="#contact">Start a project <span>↗</span></a>
-    <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
-  </div>
+  <a class="header-cta" href="#contact">Start a project <span>↗</span></a>
 </header>
-
-<main>
-<section class="hero" id="home">
+<main id="main">
+<section class="hero section-wrap" id="home">
   <div class="hero-copy">
-    <div class="eyebrow"><span class="pulse"></span> INDEPENDENT WEB DEVELOPMENT STUDIO</div>
-    <p class="hero-kicker">IDEAS, MEET EXECUTION.</p>
-    <h1>Make your next<br>move <em>matter.</em></h1>
-    <p class="hero-lead">We turn ideas and everyday business problems into <strong>clear, useful digital experiences</strong> — from websites that win trust to web applications that make work simpler.</p>
-    <div class="hero-actions">
-      <a class="button button-primary" href="#contact">Tell us what you're building <span>↗</span></a>
-      <a class="button-link" href="#work">Explore selected work <span>↓</span></a>
-    </div>
-    <div class="hero-proof"><span class="proof-mark">✳</span><span>Thoughtful design.<br><b>Purposeful development.</b></span><span class="proof-rule"></span><span>BUILT AROUND<br>REAL-WORLD NEEDS</span></div>
+    <div class="eyebrow"><span class="eyebrow-line"></span> WEB DEVELOPMENT & DIGITAL SOLUTIONS</div>
+    <h1>Digital solutions<br>that move your<br><em>business forward.</em></h1>
+    <p class="hero-lead">Izi Dev helps businesses and organisations build a stronger online presence and make everyday work simpler through thoughtful websites and practical web applications.</p>
+    <div class="hero-actions"><a class="button button-dark" href="#contact">Start a project <span>↗</span></a><a class="text-link" href="#work">Explore our work <span>↓</span></a></div>
+    <div class="hero-footnote"><span class="small-mark">✳</span><span>Clear thinking. Considered design.<br><strong>Technology with a job to do.</strong></span></div>
   </div>
-  <div class="hero-art" aria-label="Abstract preview of a modern digital experience">
-    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-    <div class="art-label label-top"><span class="label-dot"></span> IDEAS INTO EXPERIENCES <b>01—03</b></div>
-    <div class="art-window">
-      <div class="art-window-bar"><span class="window-controls"><i></i><i></i><i></i></span><span>YOUR NEXT CHAPTER / ONLINE</span><span>↗</span></div>
-      <div class="art-window-content">
-        <div class="mini-nav"><b>YOUR BRAND<span>.</span></b><span>WHAT WE DO　 ABOUT　 CONTACT</span><i>↗</i></div>
-        <div class="mini-copy"><small>MAKE IT CLEAR. MAKE IT COUNT.</small><strong>Built for<br><em>what's next.</em></strong><p>A digital experience shaped around your goals.</p><span class="mini-button">DISCOVER MORE　↗</span></div>
-        <div class="mini-visual"><div class="visual-ring"></div><div class="visual-block"></div><div class="visual-orb"></div></div>
-        <div class="mini-footer"><span>DESIGNED WITH PURPOSE</span><span>SCROLL TO EXPLORE ↓</span></div>
+  <div class="hero-visual" aria-label="Illustrative preview of a business website and management dashboard">
+    <div class="visual-topline"><span>DESIGNED AROUND YOUR GOALS</span><span>IZI DEV / 001</span></div>
+    <div class="site-preview">
+      <div class="preview-browser"><span class="browser-dots"><i></i><i></i><i></i></span><span>yourbusiness.com</span><span>↗</span></div>
+      <div class="preview-site">
+        <div class="preview-nav"><b>YOUR BUSINESS<span>.</span></b><span>ABOUT　 SERVICES　 CONTACT</span><i>LET'S TALK ↗</i></div>
+        <div class="preview-hero"><div><small>WELCOME TO A BETTER WAY</small><strong>Make room<br>for <em>what's next.</em></strong><p>A clear message. A useful experience. Built around you.</p><span>DISCOVER MORE　↗</span></div><div class="preview-shape"><div class="shape-inner"></div></div></div>
+        <div class="preview-bottom"><span>BUILT WITH PURPOSE</span><span>01 — 03</span></div>
       </div>
     </div>
-    <div class="floating-note note-design"><span class="note-icon">✳</span><span><b>Designed with intent</b><small>Not just good-looking.</small></span></div>
-    <div class="floating-note note-function"><span class="note-icon">↗</span><span><b>Built to be useful</b><small>Made for real people.</small></span></div>
-    <div class="art-caption">A BETTER WAY TO SHOW UP, WORK AND GROW ONLINE.</div>
+    <div class="floating-proof"><span class="proof-icon">✓</span><span><b>Made to work beautifully</b><small>On mobile, tablet and desktop</small></span></div>
+    <div class="visual-caption">A DIGITAL PRESENCE THAT WORKS AS HARD AS YOU DO.</div>
   </div>
-  <div class="hero-bottom"><span>SCROLL TO DISCOVER</span><span>01 / 05</span></div>
+  <div class="hero-scroll"><span>SCROLL TO EXPLORE</span><span>01 / 06</span></div>
 </section>
 
-<div class="statement-band"><div class="statement-inner"><span>THE IZI DEV POINT OF VIEW</span><p>Technology should move you forward — <em>not get in your way.</em></p><span class="band-star">✳</span></div></div>
+<section class="trust-strip">
+  <div class="trust-inner"><span class="trust-label">BUILT ON REAL WORK</span><div><b>01</b><span>Live web application<br>available to explore</span></div><div><b>↗</b><span>Clear scope and<br>straightforward process</span></div><div><b>◎</b><span>Designed for the people<br>who use it</span></div></div>
+</section>
 
-<section class="section services-section" id="services">
-  <div class="section-heading">
-    <div><div class="eyebrow"><span class="eyebrow-number">01</span> WHAT WE DO</div><h2>Digital, with<br><em>purpose.</em></h2></div>
-    <p>Whether you need a stronger online presence or a smarter way to get things done, we shape the right digital solution around the job.</p>
-  </div>
-  <div class="services-grid">
-    <article class="service-card">
-      <div class="service-top"><span>01 / BE SEEN</span><span class="service-arrow">↗</span></div>
-      <div class="service-graphic graphic-web"><div class="graphic-browser"><div class="graphic-bar"><i></i><i></i><i></i></div><div class="graphic-lines"><b></b><b></b><span></span><i></i></div></div><div class="graphic-spark">✳</div></div>
-      <h3>Websites that<br>make an impression.</h3>
-      <p>Give people a clear reason to choose you. We create professional, easy-to-use websites that tell your story and help visitors take the next step.</p>
-      <div class="service-tags"><span>Business</span><span>Schools</span><span>Restaurants</span><span>Landing pages</span></div>
-    </article>
-    <article class="service-card service-featured">
-      <div class="service-top"><span>02 / WORK SMARTER</span><span class="service-arrow">↗</span></div>
-      <div class="service-graphic graphic-app"><div class="app-panel"><div class="app-side"><i></i><i></i><i></i></div><div class="app-main"><b></b><div><i></i><i></i><i></i></div><span></span></div></div><div class="app-check">✓</div></div>
-      <h3>Web applications<br>that do the heavy lifting.</h3>
-      <p>Replace scattered steps and repetitive tasks with useful online tools. We build systems that help people organise information and get work done.</p>
-      <div class="service-tags"><span>Dashboards</span><span>Management systems</span><span>Booking tools</span><span>Assessment platforms</span></div>
-    </article>
-    <article class="service-card">
-      <div class="service-top"><span>03 / MOVE FORWARD</span><span class="service-arrow">↗</span></div>
-      <div class="service-graphic graphic-refresh"><div class="refresh-circle">↗</div><div class="refresh-line"></div><div class="refresh-spark">✳</div></div>
-      <h3>Better experiences<br>for what comes next.</h3>
-      <p>Already online? We can help make your existing website clearer, more useful and easier to use across phones, tablets and computers.</p>
-      <div class="service-tags"><span>Redesigns</span><span>Mobile improvements</span><span>Usability</span></div>
-    </article>
+<section class="section-wrap section-block" id="services">
+  <div class="section-intro"><div><div class="eyebrow">01 / SERVICES</div><h2>What can we<br><em>make possible?</em></h2></div><p>From your first website to a custom tool that takes the friction out of daily work, we focus on the right solution for the need.</p></div>
+  <div class="service-grid">
+    <article class="service-card"><div class="card-index">01 <span>WEB DESIGN & DEVELOPMENT</span></div><div class="service-icon icon-browser"><i></i><i></i><i></i><b></b><span></span></div><h3>Business websites</h3><p>Give customers a clear, confident first impression. We create responsive websites that explain what you offer, build understanding and make it easy to get in touch.</p><ul><li>Business and organisation websites</li><li>School and restaurant websites</li><li>Landing pages and website refreshes</li></ul></article>
+    <article class="service-card service-card-featured"><div class="card-index">02 <span>WEB APPLICATIONS</span></div><div class="service-icon icon-dashboard"><i></i><i></i><i></i><b></b><span></span></div><h3>Custom web applications</h3><p>Turn repetitive tasks and scattered information into a more organised process with online tools designed around how your team works.</p><ul><li>Dashboards and admin tools</li><li>Booking and management systems</li><li>Assessment and workflow platforms</li></ul></article>
+    <article class="service-card"><div class="card-index">03 <span>IMPROVEMENT & SUPPORT</span></div><div class="service-icon icon-refresh"><b>↗</b><i></i></div><h3>Website improvement</h3><p>If your current website is difficult to use or no longer reflects your organisation, we can help make the experience clearer and more effective.</p><ul><li>Website redesigns</li><li>Mobile usability improvements</li><li>Ongoing updates by agreement</li></ul></article>
   </div>
 </section>
 
 <section class="work-section" id="work">
-  <div class="section">
-    <div class="section-heading">
-      <div><div class="eyebrow"><span class="eyebrow-number">02</span> SELECTED WORK</div><h2>Show the work.<br><em>Earn the trust.</em></h2></div>
-      <p>We believe the best introduction is something you can explore for yourself. Here's a working product we've built.</p>
-    </div>
-    <article class="featured-project">
-      <a class="project-preview" href="https://class-test-six.vercel.app/" target="_blank" rel="noreferrer" aria-label="Open the ClassTest web application">
-        <div class="project-browser"><div class="project-browser-bar"><span class="window-controls"><i></i><i></i><i></i></span><span>class-test-six.vercel.app</span><b>↗</b></div><div class="project-dashboard"><aside class="project-sidebar"><b>CT<span>.</span></b><i class="selected"></i><i></i><i></i><i></i><small>SETTINGS</small></aside><div class="project-main"><div class="project-welcome"><div><small>TUTOR DASHBOARD</small><h4>Good afternoon.</h4><p>Here's what's happening with your tests.</p></div><span>T</span></div><div class="project-metrics"><div><small>Tests created</small><b>Manage</b><span>Assessments</span></div><div><small>Student results</small><b>Review</b><span>Submissions</span></div></div><div class="project-list"><b>Recent tests</b><i></i><i></i><i></i></div></div></div></div>
-        <span class="preview-caption"><i></i> WORKING WEB APPLICATION <b>OPEN PROJECT ↗</b></span>
-      </a>
-      <div class="project-details">
-        <div class="project-meta"><span>FEATURED PROJECT</span><span>01 — WEB APPLICATION</span></div>
-        <div class="project-name">Class<span>Test.</span></div>
-        <h3>Assessment management,<br>made simpler.</h3>
-        <p class="project-description">ClassTest is an online assessment platform that helps tutors create timed tests, share them with students and review submitted scores — all in one place.</p>
-        <ul class="project-features"><li>Create and manage online tests</li><li>Share tests with students through a link</li><li>Review submissions and scores</li></ul>
-        <div class="project-footer"><a class="button button-primary" href="https://class-test-six.vercel.app/" target="_blank" rel="noreferrer">Explore ClassTest <span>↗</span></a><span>Next.js · Supabase</span></div>
-        <p class="project-honesty">A live project built by Izi Dev. Explore the working application.</p>
-      </div>
-    </article>
-    <div class="work-note"><span class="note-star">✳</span><p><b>More is in the making.</b> We're developing further website projects to demonstrate how Izi Dev can help schools, restaurants and growing businesses.</p></div>
-  </div>
+ <div class="section-wrap section-block">
+  <div class="section-intro"><div><div class="eyebrow">02 / SELECTED PROJECT</div><h2>Work you can<br><em>actually explore.</em></h2></div><p>We prefer to show real, working projects rather than make claims that cannot be checked. Here's one of the digital products developed by Izi Dev.</p></div>
+  <article class="project-card">
+   <a class="project-visual" href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the live ClassTest application">
+    <div class="project-window"><div class="project-windowbar"><span class="browser-dots"><i></i><i></i><i></i></span><span>class-test-six.vercel.app</span><span>↗</span></div><div class="project-ui"><aside><b>CT<span>.</span></b><i class="active"></i><i></i><i></i><i></i><small>TOOLS</small></aside><div class="project-content"><div class="project-greeting"><div><small>TUTOR WORKSPACE</small><strong>Manage your assessments.</strong><p>Create tests and review student submissions.</p></div><span>CT</span></div><div class="project-tiles"><div><small>ASSESSMENTS</small><b>Tests</b><span>Manage online tests</span></div><div><small>RESULTS</small><b>Scores</b><span>Review submissions</span></div></div><div class="project-table"><b>Recent activity</b><i></i><i></i><i></i></div></div></div></div>
+    <div class="project-visual-foot"><span><i></i> LIVE WEB APPLICATION</span><b>VISIT PROJECT ↗</b></div>
+   </a>
+   <div class="project-copy"><div class="project-meta"><span>EDUCATION TECHNOLOGY</span><span>01 / WEB APPLICATION</span></div><div class="project-title">ClassTest<span>.</span></div><h3>Online assessments,<br>in one organised place.</h3><p>ClassTest is an assessment platform created to help tutors set timed tests, share them with students and review submitted scores from a tutor workspace.</p><div class="project-problem"><b>THE NEED</b><p>A simpler way to distribute class tests and keep track of student submissions.</p></div><div class="project-solution"><b>THE BUILD</b><p>A web application with test creation, student test access and a results view for tutors.</p></div><div class="tech-row"><span>Next.js</span><span>Supabase</span><span>Vercel</span></div><a class="project-link" href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer">Explore the live application <span>↗</span></a><small class="project-disclaimer">A product demonstration developed by Izi Dev; not presented as a client testimonial or commissioned case study.</small></div>
+  </article>
+  <div class="portfolio-note"><span>✳</span><p><b>More projects are in development.</b> We will add them here as they are completed, tested and ready to explore.</p></div>
+ </div>
 </section>
 
-<section class="difference-section section" id="about">
-  <div class="difference-visual"><div class="difference-grid"></div><div class="difference-word">MAKE<br><em>IT</em><br>USEFUL<span>.</span></div><div class="difference-coordinates">IZI DEV / PRINCIPLE 001</div><div class="difference-sticker">LESS FRICTION<br>MORE POSSIBILITY <b>✳</b></div></div>
-  <div class="difference-copy"><div class="eyebrow"><span class="eyebrow-number">03</span> THE THINKING BEHIND IZI DEV</div><h2>Not technology<br>for technology's sake.</h2><p class="difference-lead">Izi Dev exists to turn ideas into digital experiences that make sense — and make a difference to the people using them.</p><p>A website should help people understand what you offer. A web application should make a task easier. Every detail should have a reason to be there.</p><div class="values-list"><div><span>01</span><b>Understand first.</b><small>We start with the problem, not the code.</small></div><div><span>02</span><b>Make it clear.</b><small>Simple to navigate. Easy to understand.</small></div><div><span>03</span><b>Build with purpose.</b><small>Every feature should serve a real need.</small></div></div></div>
+<section class="section-wrap section-block why-section">
+ <div class="section-intro"><div><div class="eyebrow">03 / WHY IZI DEV</div><h2>Good work starts<br>with <em>good thinking.</em></h2></div><p>Choosing a development partner is about more than code. It's about being understood, knowing what's happening and getting a solution that makes sense.</p></div>
+ <div class="why-grid">
+  <article><span>01</span><h3>We understand before we build.</h3><p>We take time to understand your goals, audience and current challenges before recommending a solution.</p></article>
+  <article><span>02</span><h3>We solve the actual problem.</h3><p>Features should have a purpose. We focus on what will make the experience more useful, not adding complexity for its own sake.</p></article>
+  <article><span>03</span><h3>We design for real people.</h3><p>Clear navigation, readable content and responsive layouts help people use your website across their devices.</p></article>
+  <article><span>04</span><h3>You stay in the picture.</h3><p>We explain the process, agree on the scope and keep communication straightforward as the project moves forward.</p></article>
+ </div>
 </section>
 
-<section class="approach-section section" id="approach">
-  <div class="section-heading">
-    <div><div class="eyebrow"><span class="eyebrow-number">04</span> HOW WE WORK</div><h2>From first thought<br>to <em>live.</em></h2></div>
-    <p>A good result starts with a good understanding. We keep the process clear, collaborative and focused on what matters.</p>
-  </div>
-  <div class="steps-grid">
-    <article><span class="step-no">01</span><div class="step-symbol">⌕</div><h3>Understand</h3><p>We listen, ask the right questions and learn what you need the solution to achieve.</p></article>
-    <article><span class="step-no">02</span><div class="step-symbol">⌑</div><h3>Shape the idea</h3><p>We map out the experience, key features and a clear project scope before building.</p></article>
-    <article><span class="step-no">03</span><div class="step-symbol">⌘</div><h3>Build & refine</h3><p>We bring the design to life, test the important details and improve what needs work.</p></article>
-    <article><span class="step-no">04</span><div class="step-symbol">↗</div><h3>Launch</h3><p>We help get your project online and explain the next steps for using it.</p></article>
-  </div>
+<section class="about-section" id="about">
+ <div class="section-wrap about-grid">
+  <div class="about-art"><span class="about-kicker">OUR PRINCIPLE</span><strong>MAKE<br>IT <em>USEFUL.</em></strong><span class="about-foot">IDEAS → THOUGHTFUL DIGITAL SOLUTIONS</span></div>
+  <div class="about-copy"><div class="eyebrow">04 / ABOUT IZI DEV</div><h2>Technology should<br>make things <em>better.</em></h2><p class="about-lead">Izi Dev is a web development and digital solutions brand focused on helping businesses and organisations make better use of the internet.</p><p>We bring together practical thinking, considered design and development to create websites that communicate clearly and web applications that help people get things done.</p><p>Our approach is simple: understand the need, agree on a sensible plan, build with care and make sure the finished solution works as intended.</p><a class="text-link" href="#contact">Tell us what you have in mind <span>↗</span></a></div>
+ </div>
 </section>
 
-<section class="contact-section" id="contact">
-  <div class="contact-orbit"></div>
-  <div class="contact-content"><div class="eyebrow"><span class="eyebrow-number">05</span> YOUR IDEA CAN START HERE</div><h2>Let's make<br>something <em>matter.</em></h2><p>Have a business to bring online, a process to simplify or an idea you want to explore? Tell us what you're thinking. We'll take it from there, one clear step at a time.</p><a class="button button-light" href="mailto:oboiteisrael@gmail.com?subject=Let's%20build%20something%20with%20Izi%20Dev">Start a conversation <span>↗</span></a><small>Project enquiries · Ideas · Collaborations</small></div>
-  <div class="contact-aside"><span>GOOD IDEAS<br>DESERVE GOOD<br><em>EXECUTION.</em></span><b>IZI DEV ✳</b></div>
+<section class="section-wrap section-block process-section" id="process">
+ <div class="section-intro"><div><div class="eyebrow">05 / OUR PROCESS</div><h2>A clear path from<br><em>idea to launch.</em></h2></div><p>You should know what happens next at every stage. Here's how we take a project from an initial conversation to a finished handover.</p></div>
+ <div class="process-list">
+  <article><span>01</span><div><h3>Discovery & consultation</h3><p>We discuss your organisation, audience, goals and the problem you need solved.</p></div><b>LISTEN</b></article>
+  <article><span>02</span><div><h3>Planning & strategy</h3><p>We define the project scope, essential features, content needs and delivery plan.</p></div><b>CLARIFY</b></article>
+  <article><span>03</span><div><h3>Design & development</h3><p>We shape the user experience and build the agreed solution, keeping you informed as it takes form.</p></div><b>CREATE</b></article>
+  <article><span>04</span><div><h3>Testing & refinement</h3><p>We check key journeys, responsive layouts and functionality, then address agreed refinements.</p></div><b>CHECK</b></article>
+  <article><span>05</span><div><h3>Deployment & handover</h3><p>We prepare the solution for launch and explain the agreed handover and support arrangements.</p></div><b>LAUNCH</b></article>
+ </div>
 </section>
+
+<section class="faq-section" id="faq"><div class="section-wrap section-block faq-grid">
+ <div><div class="eyebrow">06 / FAQ</div><h2>Good questions.<br><em>Clear answers.</em></h2><p>Not sure how a web project works? Here are a few useful things to know before getting started.</p><a class="text-link" href="mailto:oboiteisrael@gmail.com?subject=Question%20about%20an%20Izi%20Dev%20project">Ask us a question <span>↗</span></a></div>
+ <div class="faq-list">
+  <details><summary>How much does a website or web application cost?<span>+</span></summary><p>It depends on the scope, features, content and integrations involved. After understanding what you need, we can discuss a clear scope and provide a project estimate before work begins.</p></details>
+  <details><summary>How long does a project take?<span>+</span></summary><p>Timelines depend on the size of the project, how quickly content and feedback are provided, and the complexity of the features. We agree on a realistic timeline during planning.</p></details>
+  <details><summary>What types of projects do you take on?<span>+</span></summary><p>Our focus is on business and organisation websites, landing pages, website improvements and practical web applications such as dashboards and management tools.</p></details>
+  <details><summary>Can I request changes during development?<span>+</span></summary><p>Yes. Feedback and agreed refinement are part of the process. Larger changes that affect the original scope, cost or timeline will be discussed before proceeding.</p></details>
+  <details><summary>Do you provide maintenance after launch?<span>+</span></summary><p>Post-launch updates and maintenance can be discussed and agreed as a separate support arrangement, depending on what your website or application needs.</p></details>
+  <details><summary>What do you need from me to get started?<span>+</span></summary><p>Start with a short description of your organisation, what you want to build and what you want it to achieve. We can clarify the details together before any commitment.</p></details>
+ </div>
+</div></section>
+
+<section class="contact-section" id="contact"><div class="section-wrap contact-inner">
+ <div><div class="eyebrow">LET'S TALK ABOUT YOUR PROJECT</div><h2>Have an idea?<br>Let's give it <em>direction.</em></h2><p>Tell us what you want to build, improve or make easier. We'll start by understanding the need and discussing a practical next step.</p><a class="button button-light" href="mailto:oboiteisrael@gmail.com?subject=Project%20enquiry%20-%20Izi%20Dev">Start a project enquiry <span>↗</span></a></div>
+ <aside class="contact-card"><span class="contact-card-label">DIRECT CONTACT</span><b>Have a project in mind?</b><p>Send a short email with a little about your idea. We can take the conversation from there.</p><a href="mailto:oboiteisrael@gmail.com">oboiteisrael@gmail.com <span>↗</span></a><small>Project enquiries · Questions · Collaborations</small></aside>
+</div></section>
 </main>
-<footer class="site-footer">
-  <a class="brand" href="#home"><span class="brand-symbol">i<span>.</span></span><span class="brand-name">izi<span>dev</span></span></a>
-  <p>Turning ideas into digital experiences.</p>
-  <div class="footer-links"><a href="https://github.com/oboiteisrael97-cell" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:oboiteisrael@gmail.com">Email ↗</a><span>© <b id="year"></b> Izi Dev</span></div>
-</footer>
+<footer class="site-footer"><div class="section-wrap footer-inner">
+ <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">i<span>.</span></span><span class="brand-word">izi<span>dev</span></span></a><p>Thoughtful websites. Practical digital solutions.</p></div>
+ <div class="footer-col"><b>EXPLORE</b><a href="#services">Services</a><a href="#work">Projects</a><a href="#about">About</a><a href="#faq">FAQs</a></div>
+ <div class="footer-col"><b>WHAT WE DO</b><a href="#services">Business websites</a><a href="#services">Web applications</a><a href="#services">Website improvement</a></div>
+ <div class="footer-col"><b>GET IN TOUCH</b><a href="mailto:oboiteisrael@gmail.com">Email Izi Dev ↗</a><a href="https://github.com/oboiteisrael97-cell" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+ <div class="footer-bottom"><span>© <b id="year"></b> Izi Dev. All rights reserved.</span><a href="#home">Back to top ↑</a><span>Built with purpose.</span></div>
+</div></footer>
 <script src="script.js"></script>
-</body>
-</html>
+</body></html>

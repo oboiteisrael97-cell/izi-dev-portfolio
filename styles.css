@@ -16,4 +16,4 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Actual ClassTest portfolio screenshot */
-.classtest-real-shot{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.18)}
+.classtest-real-shot{display:block;width:100%;height:auto;max-height:680px;aspect-ratio:auto;object-fit:contain;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.18)}

@@ -1,148 +1,400 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5f8ff">
-<meta name="description" content="Izi Dev designs and develops professional websites and practical web applications for businesses, schools and organisations.">
-<meta property="og:title" content="Izi Dev — Websites and digital solutions built with purpose">
-<meta property="og:description" content="We turn ideas and practical business needs into clear, useful digital experiences.">
-<meta property="og:type" content="website">
-<title>Izi Dev — Websites and digital solutions built with purpose</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="IZI DEV — Web Development & Digital Solutions. We build websites that move businesses forward.">
+  <meta property="og:title" content="IZI DEV — Web Development & Digital Solutions">
+  <meta property="og:description" content="We build websites that move businesses forward.">
+  <meta property="og:type" content="website">
+  <title>IZI DEV — Web Development &amp; Digital Solutions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header">
-  <a class="brand" href="#home" aria-label="Izi Dev home"><span class="brand-mark">i<span>.</span></span><span class="brand-word">izi<span>dev</span></span></a>
-  <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation"><span></span><span></span></button>
-  <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-    <a href="#services">Services</a><a href="#work">Projects</a><a href="#about">About</a><a href="#faq">FAQs</a>
-  </nav>
-  <a class="header-cta" href="#contact">Start a project <span></span></a>
-</header>
-<main id="main">
-<section class="hero section-wrap" id="home">
-  <div class="hero-copy">
-    <div class="eyebrow"><span class="eyebrow-line"></span> WEB DEVELOPMENT & DIGITAL SOLUTIONS</div>
-    <h1>Digital solutions<br>that move your<br><em>business forward.</em></h1>
-    <p class="hero-lead">Izi Dev helps businesses and organisations build a stronger online presence and make everyday work simpler through thoughtful websites and practical web applications.</p>
-    <div class="hero-actions"><a class="button button-dark" href="#contact">Start a project <span></span></a><a class="text-link" href="#work">Explore our work <span></span></a></div>
-    <div class="hero-footnote"><span>Clear thinking. Considered design.<br><strong>Technology with a job to do.</strong></span></div>
-  </div>
-  <div class="hero-visual" aria-label="Illustrative preview of a business website and management dashboard">
-    <div class="visual-topline"><span>DESIGNED AROUND YOUR GOALS</span><span>IZI DEV / 001</span></div>
-    <div class="site-preview">
-      <div class="preview-browser"><span class="browser-dots"><i></i><i></i><i></i></span><span>yourbusiness.com</span><span></span></div>
-      <div class="preview-site">
-        <div class="preview-nav"><b>YOUR BUSINESS<span>.</span></b><span>ABOUT　 SERVICES　 CONTACT</span><i>LET'S TALK </i></div>
-        <div class="preview-hero"><div><small>WELCOME TO A BETTER WAY</small><strong>Make room<br>for <em>what's next.</em></strong><p>A clear message. A useful experience. Built around you.</p><span>DISCOVER MORE　</span></div><div class="preview-shape"><div class="shape-inner"></div></div></div>
-        <div class="preview-bottom"><span>BUILT WITH PURPOSE</span><span>01 — 03</span></div>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="IZI DEV home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/>
+            <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.35"/>
+            <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.35"/>
+            <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-word">IZI DEV</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#home" class="nav-link is-active">Home</a>
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#work" class="nav-link">Projects</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn-primary btn-sm" href="#contact">Start a Project</a>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="mainNav" aria-label="Open navigation">
+          <span></span><span></span>
+        </button>
       </div>
     </div>
-    <div class="floating-proof"><span><b>Made to work beautifully</b><small>On mobile, tablet and desktop</small></span></div>
-    <div class="visual-caption">A DIGITAL PRESENCE THAT WORKS AS HARD AS YOU DO.</div>
-  </div>
-  <div class="hero-scroll"><span>SCROLL TO EXPLORE</span><span>01 / 06</span></div>
-</section>
+  </header>
 
-<section class="trust-strip">
-  <div class="trust-inner"><span class="trust-label">BUILT ON REAL WORK</span><div><b>01</b><span>Live web application<br>available to explore</span></div><div><b>02</b><span>Clear scope and<br>straightforward process</span></div><div><b>03</b><span>Designed for the people<br>who use it</span></div></div>
-</section>
+  <main id="main">
+    <!-- Hero Section: Asymmetric Split with Bento Showcase -->
+    <section class="hero-section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">IZI DEV &middot; Web Development &amp; Digital Solutions.</p>
+          <h1>We build websites that move businesses forward.</h1>
+          <p class="hero-sub">Web Development &amp; Digital Solutions.</p>
+          <div class="hero-cta-row">
+            <a class="btn btn-primary" href="#work">
+              <span>View Our Work</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="btn btn-ghost" href="#contact">
+              <span>Start a Project</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
 
+        <!-- Reference-inspired 2-column Hero Bento Panel -->
+        <div class="hero-bento" aria-label="Digital solutions visual preview">
+          <div class="bento-col bento-col-tall">
+            <div class="bento-card bento-card-dark bento-architecture">
+              <div class="bento-card-head">
+                <span class="bento-label">Interface Systems</span>
+                <h3>Clean structure from layout to launch.</h3>
+              </div>
+              <div class="bento-geometry" aria-hidden="true">
+                <svg viewBox="0 0 220 180" fill="none" class="geo-svg">
+                  <path d="M110 18L184 60V128L110 170L36 128V60L110 18Z" stroke="#3B82F6" stroke-width="2"/>
+                  <path d="M110 18V170M36 60L184 128M184 60L36 128" stroke="#60A5FA" stroke-width="1.25" stroke-opacity="0.45"/>
+                  <path d="M110 48L158 76V124L110 152L62 124V76L110 48Z" fill="#2563EB" fill-opacity="0.22" stroke="#93C5FD" stroke-width="1.5"/>
+                  <circle cx="110" cy="94" r="14" fill="#2563EB"/>
+                </svg>
+              </div>
+              <div class="bento-foot-strip">
+                <span>Responsive Architecture</span>
+              </div>
+            </div>
+          </div>
 
-<section class="impact-band" aria-label="How Izi Dev approaches projects">
-  <div class="section-wrap impact-inner">
-    <div class="impact-heading"><span class="eyebrow">A PRACTICAL APPROACH</span><h2>Ideas into<br><em>useful impact.</em></h2></div>
-    <div class="impact-point"><b>01</b><strong>Clear direction</strong><span>Start with the problem, the people and the outcome.</span></div>
-    <div class="impact-point"><b>02</b><strong>Thoughtful execution</strong><span>Design and development guided by real needs.</span></div>
-    <div class="impact-point"><b>03</b><strong>Work that works</strong><span>Useful, responsive experiences built with purpose.</span></div>
-  </div>
-</section>
-<section class="section-wrap section-block" id="services">
-  <div class="section-intro"><div><div class="eyebrow">01 / SERVICES</div><h2>What can we<br><em>make possible?</em></h2></div><p>From your first website to a custom tool that takes the friction out of daily work, we focus on the right solution for the need.</p></div>
-  <div class="service-grid">
-    <article class="service-card"><div class="card-index">01 <span>WEB DESIGN & DEVELOPMENT</span></div><div class="service-icon icon-browser"><i></i><i></i><i></i><b></b><span></span></div><h3>Business websites</h3><p>Give customers a clear, confident first impression. We create responsive websites that explain what you offer, build understanding and make it easy to get in touch.</p><ul><li>Business and organisation websites</li><li>School and restaurant websites</li><li>Landing pages and website refreshes</li></ul></article>
-    <article class="service-card service-card-featured"><div class="card-index">02 <span>WEB APPLICATIONS</span></div><div class="service-icon icon-dashboard"><i></i><i></i><i></i><b></b><span></span></div><h3>Custom web applications</h3><p>Turn repetitive tasks and scattered information into a more organised process with online tools designed around how your team works.</p><ul><li>Dashboards and admin tools</li><li>Booking and management systems</li><li>Assessment and workflow platforms</li></ul></article>
-    <article class="service-card"><div class="card-index">03 <span>IMPROVEMENT & SUPPORT</span></div><div class="service-icon icon-refresh"><b></b><i></i></div><h3>Website improvement</h3><p>If your current website is difficult to use or no longer reflects your organisation, we can help make the experience clearer and more effective.</p><ul><li>Website redesigns</li><li>Mobile usability improvements</li><li>Ongoing updates by agreement</li></ul></article>
-  </div>
-</section>
+          <div class="bento-col bento-col-stack">
+            <div class="bento-card bento-card-light bento-preview-card">
+              <div class="mini-browser">
+                <div class="mini-browser-bar">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="mini-browser-body">
+                  <div class="mini-nav-bar">
+                    <span class="mini-logo"></span>
+                    <div class="mini-links"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="mini-hero-block">
+                    <div class="mini-line w-lg"></div>
+                    <div class="mini-line w-md"></div>
+                    <div class="mini-btn"></div>
+                  </div>
+                  <div class="mini-cards-row">
+                    <div></div><div></div><div></div>
+                  </div>
+                </div>
+              </div>
+              <p class="bento-caption">Websites engineered for clarity and speed</p>
+            </div>
 
-<section class="work-section" id="work">
- <div class="section-wrap section-block">
-  <div class="section-intro"><div><div class="eyebrow">02 / SELECTED PROJECT</div><h2>Work you can<br><em>actually explore.</em></h2></div><p>We prefer to show real, working projects rather than make claims that cannot be checked. Here's one of the digital products developed by Izi Dev.</p></div>
-  <article class="project-card">
-   <a class="project-visual" href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the live ClassTest application">
-    <div class="project-window"><div class="project-windowbar"><span class="browser-dots"><i></i><i></i><i></i></span><span>class-test-six.vercel.app</span><span></span></div><div class="project-ui"><aside><b>CT<span>.</span></b><i class="active"></i><i></i><i></i><i></i><small>TOOLS</small></aside><div class="project-content"><div class="project-greeting"><div><small>TUTOR WORKSPACE</small><strong>Manage your assessments.</strong><p>Create tests and review student submissions.</p></div><span>CT</span></div><div class="project-tiles"><div><small>ASSESSMENTS</small><b>Tests</b><span>Manage online tests</span></div><div><small>RESULTS</small><b>Scores</b><span>Review submissions</span></div></div><div class="project-table"><b>Recent activity</b><i></i><i></i><i></i></div></div></div></div>
-    <div class="project-visual-foot"><span><i></i> LIVE WEB APPLICATION</span><b>VISIT PROJECT </b></div>
-   </a>
-   <div class="project-copy"><div class="project-meta"><span>EDUCATION TECHNOLOGY</span><span>01 / WEB APPLICATION</span></div><div class="project-title">ClassTest<span>.</span></div><h3>Online assessments,<br>in one organised place.</h3><p>ClassTest is an assessment platform created to help tutors set timed tests, share them with students and review submitted scores from a tutor workspace.</p><div class="project-problem"><b>THE NEED</b><p>A simpler way to distribute class tests and keep track of student submissions.</p></div><div class="project-solution"><b>THE BUILD</b><p>A web application with test creation, student test access and a results view for tutors.</p></div><div class="tech-row"><span>Next.js</span><span>Supabase</span><span>Vercel</span></div><a class="project-link" href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer">Explore the live application <span></span></a><small class="project-disclaimer">A product demonstration developed by Izi Dev; not presented as a client testimonial or commissioned case study.</small></div>
-  </article>
-  <article class="project-card">
-   <a class="project-visual greenfield-visual" href="https://greenfield-international-school-one.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the Greenfield International School website">
-    <div class="project-window"><div class="project-windowbar"><span class="browser-dots"><i></i><i></i><i></i></span><span>greenfield-international-school-one.vercel.app</span><span></span></div><div class="greenfield-preview"><header><b>GREENFIELD <i>INTERNATIONAL SCHOOL</i></b><span>ABOUT　 ACADEMICS　 ADMISSIONS　 CONTACT</span></header><div class="greenfield-preview-hero"><small>A PLACE TO LEARN, GROW AND BELONG</small><strong>Building bright minds.<br><em>Shaping better futures.</em></strong><p>A supportive learning environment for every learner.</p><span>EXPLORE GREENFIELD　 →</span></div><div class="greenfield-preview-bottom"><b>NURSERY</b><b>PRIMARY</b><b>SECONDARY</b></div></div></div>
-    <div class="project-visual-foot"><span><i></i> LIVE WEBSITE DEMONSTRATION</span><b>VISIT PROJECT </b></div>
-   </a>
-   <div class="project-copy"><div class="project-meta"><span>EDUCATION · SCHOOL WEBSITE</span><span>02 / WEBSITE DESIGN</span></div><div class="project-title">Greenfield International School<span>.</span></div><h3>A welcoming digital<br>home for a school.</h3><p>A multi-page school website concept designed to help families explore the school's story, academic pathway, facilities, gallery, announcements and admissions information.</p><div class="project-problem"><b>THE NEED</b><p>Give parents and prospective families a clear, organised place to learn about the school and find admissions information.</p></div><div class="project-solution"><b>THE BUILD</b><p>A responsive website with dedicated school information pages, sample content, illustrative photography and an admissions enquiry form interface.</p></div><div class="tech-row"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span></div><a class="project-link" href="https://greenfield-international-school-one.vercel.app/" target="_blank" rel="noopener noreferrer">Explore the school website <span></span></a><small class="project-disclaimer">A fictional client project created by Izi Dev for portfolio demonstration. School details and imagery are illustrative; the admissions form is a front-end demo and does not submit or store enquiries.</small></div>
-  </article>
-  <div class="portfolio-note"><p><b>More projects are in development.</b> We will add them here as they are completed, tested and ready to explore.</p></div>
- </div>
-</section>
+            <div class="bento-card bento-card-accent">
+              <span class="bento-label">Core Focus</span>
+              <strong>Web Design &amp; Functional Build</strong>
+              <p>Desktop, tablet, and mobile experiences.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="section-wrap section-block why-section">
- <div class="section-intro"><div><div class="eyebrow">03 / WHY IZI DEV</div><h2>Good work starts<br>with <em>good thinking.</em></h2></div><p>Choosing a development partner is about more than code. It's about being understood, knowing what's happening and getting a solution that makes sense.</p></div>
- <div class="why-grid">
-  <article><span>01</span><h3>We understand before we build.</h3><p>We take time to understand your goals, audience and current challenges before recommending a solution.</p></article>
-  <article><span>02</span><h3>We solve the actual problem.</h3><p>Features should have a purpose. We focus on what will make the experience more useful, not adding complexity for its own sake.</p></article>
-  <article><span>03</span><h3>We design for real people.</h3><p>Clear navigation, readable content and responsive layouts help people use your website across their devices.</p></article>
-  <article><span>04</span><h3>You stay in the picture.</h3><p>We explain the process, agree on the scope and keep communication straightforward as the project moves forward.</p></article>
- </div>
-</section>
+    <!-- About Band: Horizontal Statement + 3 Key Pillars (Matching Reference Layout) -->
+    <section class="about-band" id="about">
+      <div class="container about-band-inner">
+        <div class="about-statement">
+          <p class="kicker">About</p>
+          <h2>We create modern digital experiences through thoughtful design and functional development.</h2>
+        </div>
 
-<section class="about-section" id="about">
- <div class="section-wrap about-grid">
-  <div class="about-art"><span class="about-kicker">OUR PRINCIPLE</span><strong>MAKE<br>IT <em>USEFUL.</em></strong><span class="about-foot">IDEAS TO THOUGHTFUL DIGITAL SOLUTIONS</span></div>
-  <div class="about-copy"><div class="eyebrow">04 / ABOUT IZI DEV</div><h2>Technology should<br>make things <em>better.</em></h2><p class="about-lead">Izi Dev is a web development and digital solutions brand focused on helping businesses and organisations make better use of the internet.</p><p>We bring together practical thinking, considered design and development to create websites that communicate clearly and web applications that help people get things done.</p><p>Our approach is simple: understand the need, agree on a sensible plan, build with care and make sure the finished solution works as intended.</p><a class="text-link" href="#contact">Tell us what you have in mind <span></span></a></div>
- </div>
-</section>
+        <div class="about-pillars">
+          <div class="pillar-item">
+            <span class="pillar-num">01</span>
+            <strong>Thoughtful Design</strong>
+            <p>Clear structure and refined typography.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">02</span>
+            <strong>Functional Build</strong>
+            <p>Fast, responsive web applications.</p>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-num">03</span>
+            <strong>Built for Growth</strong>
+            <p>Digital presence aligned with your goals.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<section class="section-wrap section-block process-section" id="process">
- <div class="section-intro"><div><div class="eyebrow">05 / OUR PROCESS</div><h2>A clear path from<br><em>idea to launch.</em></h2></div><p>You should know what happens next at every stage. Here's how we take a project from an initial conversation to a finished handover.</p></div>
- <div class="process-list">
-  <article><span>01</span><div><h3>Discovery & consultation</h3><p>We discuss your organisation, audience, goals and the problem you need solved.</p></div><b>LISTEN</b></article>
-  <article><span>02</span><div><h3>Planning & strategy</h3><p>We define the project scope, essential features, content needs and delivery plan.</p></div><b>CLARIFY</b></article>
-  <article><span>03</span><div><h3>Design & development</h3><p>We shape the user experience and build the agreed solution, keeping you informed as it takes form.</p></div><b>CREATE</b></article>
-  <article><span>04</span><div><h3>Testing & refinement</h3><p>We check key journeys, responsive layouts and functionality, then address agreed refinements.</p></div><b>CHECK</b></article>
-  <article><span>05</span><div><h3>Deployment & handover</h3><p>We prepare the solution for launch and explain the agreed handover and support arrangements.</p></div><b>LAUNCH</b></article>
- </div>
-</section>
+    <!-- Services Bento Section: 3 Service Cards + Featured Dark Blue Spotlight Card (Matching Reference Layout) -->
+    <section class="services-section" id="services">
+      <div class="container">
+        <div class="section-header-left">
+          <p class="kicker">Services</p>
+          <h2>Focused digital services built around your business.</h2>
+          <p class="section-lead">From a brand-new online presence to redesigning an existing platform.</p>
+        </div>
 
-<section class="faq-section" id="faq"><div class="section-wrap section-block faq-grid">
- <div><div class="eyebrow">06 / FAQ</div><h2>Good questions.<br><em>Clear answers.</em></h2><p>Not sure how a web project works? Here are a few useful things to know before getting started.</p><a class="text-link" href="mailto:oboiteisrael@gmail.com?subject=Question%20about%20an%20Izi%20Dev%20project">Ask us a question <span></span></a></div>
- <div class="faq-list">
-  <details><summary>How much does a website or web application cost?<span>+</span></summary><p>It depends on the scope, features, content and integrations involved. After understanding what you need, we can discuss a clear scope and provide a project estimate before work begins.</p></details>
-  <details><summary>How long does a project take?<span>+</span></summary><p>Timelines depend on the size of the project, how quickly content and feedback are provided, and the complexity of the features. We agree on a realistic timeline during planning.</p></details>
-  <details><summary>What types of projects do you take on?<span>+</span></summary><p>Our focus is on business and organisation websites, landing pages, website improvements and practical web applications such as dashboards and management tools.</p></details>
-  <details><summary>Can I request changes during development?<span>+</span></summary><p>Yes. Feedback and agreed refinement are part of the process. Larger changes that affect the original scope, cost or timeline will be discussed before proceeding.</p></details>
-  <details><summary>Do you provide maintenance after launch?<span>+</span></summary><p>Post-launch updates and maintenance can be discussed and agreed as a separate support arrangement, depending on what your website or application needs.</p></details>
-  <details><summary>What do you need from me to get started?<span>+</span></summary><p>Start with a short description of your organisation, what you want to build and what you want it to achieve. We can clarify the details together before any commitment.</p></details>
- </div>
-</div></section>
+        <div class="services-bento">
+          <div class="services-triad">
+            <article class="service-card">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M3 9H21" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M8 14H13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Web Design</h3>
+              <p>Clean, modern interfaces designed for clarity, usability, and trust across every screen size.</p>
+            </article>
 
-<section class="contact-section" id="contact"><div class="section-wrap contact-inner">
- <div><div class="eyebrow">LET'S TALK ABOUT YOUR PROJECT</div><h2>Have an idea?<br>Let's give it <em>direction.</em></h2><p>Tell us what you want to build, improve or make easier. We'll start by understanding the need and discussing a practical next step.</p><a class="button button-light" href="mailto:oboiteisrael@gmail.com?subject=Project%20enquiry%20-%20Izi%20Dev">Start a project enquiry <span></span></a></div>
- <aside class="contact-card"><span class="contact-card-label">DIRECT CONTACT</span><b>Have a project in mind?</b><p>Send a short email with a little about your idea. We can take the conversation from there.</p><a href="mailto:oboiteisrael@gmail.com">oboiteisrael@gmail.com <span></span></a><small>Project enquiries · Questions · Collaborations</small></aside>
-</div></section>
-</main>
-<footer class="site-footer"><div class="section-wrap footer-inner">
- <div class="footer-brand"><a class="brand" href="#home"><span class="brand-mark">i<span>.</span></span><span class="brand-word">izi<span>dev</span></span></a><p>Thoughtful websites. Practical digital solutions.</p></div>
- <div class="footer-col"><b>EXPLORE</b><a href="#services">Services</a><a href="#work">Projects</a><a href="#about">About</a><a href="#faq">FAQs</a></div>
- <div class="footer-col"><b>WHAT WE DO</b><a href="#services">Business websites</a><a href="#services">Web applications</a><a href="#services">Website improvement</a></div>
- <div class="footer-col"><b>GET IN TOUCH</b><a href="mailto:oboiteisrael@gmail.com">Email Izi Dev</a><a href="https://github.com/oboiteisrael97-cell" target="_blank" rel="noopener noreferrer">GitHub</a></div>
- <div class="footer-bottom"><span>© <b id="year"></b> Izi Dev. All rights reserved.</span><a href="#home">Back to top</a><span>Built with purpose.</span></div>
-</div></footer>
-<script src="script.js"></script>
-</body></html>
+            <article class="service-card">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 8L4 12L8 16M16 8L20 12L16 16M13.5 6L10.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Web Development</h3>
+              <p>Fast, responsive websites and custom web applications built with reliable modern code.</p>
+            </article>
+
+            <article class="service-card">
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M20 11A8 8 0 0 0 6.3 5.3L4 7.5M4 4V7.5H7.5M4 13A8 8 0 0 0 17.7 18.7L20 16.5M20 20V16.5H16.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Website Redesign</h3>
+              <p>Modernising outdated websites to improve navigation, mobile usability, and visual credibility.</p>
+            </article>
+          </div>
+
+          <aside class="service-spotlight">
+            <div class="spotlight-visual" aria-hidden="true">
+              <svg viewBox="0 0 260 180" fill="none" class="spotlight-svg">
+                <circle cx="130" cy="90" r="68" stroke="#3B82F6" stroke-width="1.5" stroke-opacity="0.35"/>
+                <circle cx="130" cy="90" r="50" stroke="#60A5FA" stroke-width="1.5" stroke-opacity="0.55"/>
+                <circle cx="130" cy="90" r="32" fill="#2563EB" fill-opacity="0.35" stroke="#93C5FD" stroke-width="1.8"/>
+                <path d="M62 90C62 52.4446 92.4446 22 130 22C167.555 22 198 52.4446 198 90" stroke="#93C5FD" stroke-width="2" stroke-linecap="round"/>
+                <path d="M80 90C80 117.614 102.386 140 130 140C157.614 140 180 117.614 180 90" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="spotlight-copy">
+              <h3>Built around real goals.</h3>
+              <p>Every layout is structured to communicate clearly and perform reliably.</p>
+              <a class="btn btn-primary btn-full" href="#contact">
+                <span>Start a Project</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase Section: 2 Large Side-by-Side Cards (Matching Bottom Section of Reference) -->
+    <section class="projects-section" id="work">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <p class="kicker">Selected Projects</p>
+            <h2>Work you can explore.</h2>
+          </div>
+          <p class="section-lead">Live digital applications and concept demonstrations built by IZI DEV.</p>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: ClassTest -->
+          <article class="project-card">
+            <a class="project-preview-wrap preview-classtest" href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open ClassTest live web application">
+              <div class="browser-mockup">
+                <div class="browser-chrome">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <span class="browser-url">class-test-six.vercel.app</span>
+                </div>
+                <div class="ct-workspace">
+                  <aside class="ct-sidebar">
+                    <div class="ct-mark">CT</div>
+                    <span class="ct-nav-item active"></span>
+                    <span class="ct-nav-item"></span>
+                    <span class="ct-nav-item"></span>
+                  </aside>
+                  <div class="ct-main">
+                    <div class="ct-top">
+                      <div>
+                        <small>Tutor Workspace</small>
+                        <strong>Assessment Overview</strong>
+                      </div>
+                      <span class="ct-action-chip">New Test</span>
+                    </div>
+                    <div class="ct-panels">
+                      <div class="ct-panel">
+                        <small>Assessments</small>
+                        <strong>Tests</strong>
+                        <span>Create &amp; schedule</span>
+                      </div>
+                      <div class="ct-panel">
+                        <small>Performance</small>
+                        <strong>Scores</strong>
+                        <span>Track results</span>
+                      </div>
+                    </div>
+                    <div class="ct-rows">
+                      <div class="ct-row"><span></span><i></i></div>
+                      <div class="ct-row"><span></span><i></i></div>
+                      <div class="ct-row"><span></span><i></i></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <div class="project-body">
+              <div class="project-meta">Live Web Application &middot; Next.js &middot; Supabase &middot; Vercel</div>
+              <h3>ClassTest</h3>
+              <p>An online assessment platform that helps tutors create tests, manage assessments and track student performance.</p>
+              <a class="project-cta" href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span>View Live Application</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <!-- Project 2: Greenfield International School -->
+          <article class="project-card">
+            <a class="project-preview-wrap preview-greenfield" href="https://greenfield-international-school-one.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open Greenfield International School website concept">
+              <div class="browser-mockup">
+                <div class="browser-chrome">
+                  <div class="browser-dots"><span></span><span></span><span></span></div>
+                  <span class="browser-url">greenfield-international-school-one.vercel.app</span>
+                </div>
+                <div class="gf-site">
+                  <div class="gf-header">
+                    <strong>GREENFIELD <span>INT'L SCHOOL</span></strong>
+                    <div class="gf-nav">About &middot; Academics &middot; Admissions</div>
+                  </div>
+                  <div class="gf-hero">
+                    <small>School Website Concept</small>
+                    <strong>Building bright minds. Shaping futures.</strong>
+                    <p>Academic pathways, announcements, and admissions enquiry.</p>
+                    <span class="gf-btn">Explore Admissions</span>
+                  </div>
+                  <div class="gf-tracks">
+                    <span>Nursery</span>
+                    <span>Primary</span>
+                    <span>Secondary</span>
+                  </div>
+                </div>
+              </div>
+            </a>
+
+            <div class="project-body">
+              <div class="project-meta">Fictional Concept &middot; HTML &middot; CSS &middot; JavaScript</div>
+              <h3>Greenfield International School</h3>
+              <p>A fictional school website concept demonstrating modern school web design and admission enquiry presentation.</p>
+              <p class="project-disclaimer">Fictional project created for portfolio demonstration. School details are illustrative and the admission enquiry form is a front-end demonstration only.</p>
+              <a class="project-cta" href="https://greenfield-international-school-one.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <span>View Concept Demo</span>
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div class="contact-copy">
+            <p class="kicker kicker-light">Contact</p>
+            <h2>Have a project in mind?</h2>
+            <p>Let's build something that works for your business.</p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary btn-lg" href="mailto:oboiteisrael@gmail.com?subject=Project%20Enquiry%20-%20IZI%20DEV">
+              <span>Start a Project</span>
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="contact-email-link" href="mailto:oboiteisrael@gmail.com">oboiteisrael@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/>
+              <rect x="13" y="3" width="8" height="8" rx="2" fill="currentColor" opacity="0.35"/>
+              <rect x="3" y="13" width="8" height="8" rx="2" fill="currentColor" opacity="0.35"/>
+              <rect x="13" y="13" width="8" height="8" rx="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-word">IZI DEV</span>
+        </a>
+        <p>Web Development &amp; Digital Solutions.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer navigation">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#contact">Contact</a>
+        <a href="mailto:oboiteisrael@gmail.com">Email</a>
+        <a href="https://github.com/oboiteisrael97-cell" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year"></span> IZI DEV. All rights reserved.</span>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

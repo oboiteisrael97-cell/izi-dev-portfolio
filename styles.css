@@ -100,19 +100,27 @@ img {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 10px;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .brand-mark {
-  width: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.brand-logo-img {
+  height: 30px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.brand-logo-footer {
   height: 34px;
-  border-radius: 9px;
-  background: var(--cobalt);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
 }
 
 .brand-word {
@@ -2049,7 +2057,23 @@ button:focus-visible,
 
   .header-inner {
     height: 68px;
-    gap: 16px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 8px;
+  }
+
+  .brand-logo-img {
+    height: 26px;
+  }
+
+  .brand-logo-footer {
+    height: 32px;
+  }
+
+  .brand-word {
+    font-size: 16px;
   }
 
   .menu-toggle {

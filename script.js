@@ -1,4 +1,4 @@
-// Navigation, Interactive Dimensional Services, Timeline & Project Tilt Controls
+// Navigation, Interactive Dimensional Services, Timeline & Optimized Tilt Controls
 
 const menuButton = document.getElementById('menuToggle');
 const navigation = document.getElementById('mainNav');
@@ -98,24 +98,40 @@ serviceButtons.forEach((btn, idx) => {
   });
 });
 
-// Subtle 3D Perspective Tilt on Interactive Showcase Frames (Desktop Pointer Only)
+// Optimized 3D Perspective Tilt on Showcase Frames (cached rect + rAF batching)
 if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
   const tiltTargets = [serviceStageCard, ...document.querySelectorAll('.project-showcase-frame')].filter(Boolean);
 
   tiltTargets.forEach((el) => {
+    let rect = null;
+    let pending = false;
+    let rotX = 0;
+    let rotY = 0;
+
+    el.addEventListener('pointerenter', () => {
+      rect = el.getBoundingClientRect();
+    }, { passive: true });
+
     el.addEventListener('pointermove', (event) => {
-      const rect = el.getBoundingClientRect();
+      if (!rect) rect = el.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
       const px = (event.clientX - rect.left) / rect.width - 0.5;
       const py = (event.clientY - rect.top) / rect.height - 0.5;
-      const rotY = (px * 7).toFixed(2);
-      const rotX = (-py * 6).toFixed(2);
-      el.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
-    });
+      rotY = (px * 6.5).toFixed(2);
+      rotX = (-py * 5.5).toFixed(2);
+      if (!pending) {
+        pending = true;
+        requestAnimationFrame(() => {
+          pending = false;
+          el.style.transform = `perspective(1100px) rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+        });
+      }
+    }, { passive: true });
 
     el.addEventListener('pointerleave', () => {
+      rect = null;
       el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
-    });
+    }, { passive: true });
   });
 }
 
@@ -139,7 +155,6 @@ processSteps.forEach((step, idx) => {
   step.addEventListener('mouseenter', () => setActiveProcessStep(idx));
 });
 
-// Gentle Scroll-Synced Process Progression on Viewport Entry
 if ('IntersectionObserver' in window && processSteps.length > 0 && !prefersReducedMotion) {
   const stepObserver = new IntersectionObserver(
     (entries) => {
@@ -155,7 +170,7 @@ if ('IntersectionObserver' in window && processSteps.length > 0 && !prefersReduc
   processSteps.forEach((step) => stepObserver.observe(step));
 }
 
-// Subtle Scroll Reveal for Editorial Blocks (zero-latency fallback if disabled)
+// Subtle Scroll Reveal for Editorial Blocks
 const revealNodes = Array.from(document.querySelectorAll('[data-reveal]'));
 if (!prefersReducedMotion && 'IntersectionObserver' in window && revealNodes.length > 0) {
   revealNodes.forEach((node) => node.classList.add('reveal-ready'));

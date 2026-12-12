@@ -1,17 +1,88 @@
-// Interactive 3D Hero Centerpiece for IZI DEV
-// Uses Three.js via importmap with automatic high-craft 2D Canvas 3D-projection fallback.
+// High-Performance Interactive 3D Brand Experience for IZI DEV
+// Architecture: Single-pass PBR with procedural 64x32 studio reflection map,
+// adaptive mobile/desktop LOD, visibility/scroll pausing, zero GC render loop,
+// raycasted 3D module selection (01-05), keyboard/touch support, and 2D Canvas fallback.
 
 const canvas = document.getElementById('heroCanvas3D');
 const toggleStructureBtn = document.getElementById('toggle3dStructure');
+const chapterButtons = Array.from(document.querySelectorAll('.studio-tab'));
+const chapterPanels = Array.from(document.querySelectorAll('.studio-info-panel'));
+const activeModuleBadge = document.getElementById('active3dModuleLabel');
+
+const CHAPTER_LABELS = [
+  '01 — ABOUT IZI DEV',
+  '02 — OUR SERVICES',
+  '03 — OUR APPROACH',
+  '04 — OUR WORK',
+  '05 — LET\'S WORK TOGETHER',
+];
+
+// Target sculpture focus angles [rotX, rotY] for each of the 5 brand modules
+const CHAPTER_ANGLES = [
+  [0.06, -0.15],
+  [0.14, -0.58],
+  [-0.22, 0.22],
+  [0.12, 0.56],
+  [-0.18, -0.35],
+];
+
+let currentChapter = 0;
+let onChapterExternalChange = null;
+
+export function selectBrandChapter(index, focusTab = false) {
+  const safeIndex = Math.max(0, Math.min(CHAPTER_LABELS.length - 1, index));
+  currentChapter = safeIndex;
+
+  chapterButtons.forEach((btn, idx) => {
+    const active = idx === safeIndex;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+    if (focusTab && active) btn.focus();
+  });
+
+  chapterPanels.forEach((panel, idx) => {
+    const active = idx === safeIndex;
+    panel.classList.toggle('is-active', active);
+    panel.hidden = !active;
+  });
+
+  if (activeModuleBadge) {
+    activeModuleBadge.textContent = CHAPTER_LABELS[safeIndex];
+  }
+
+  if (typeof onChapterExternalChange === 'function') {
+    onChapterExternalChange(safeIndex);
+  }
+}
+
+// Bind 01-05 UI tabs (mouse, touch, keyboard arrows)
+chapterButtons.forEach((btn, idx) => {
+  btn.addEventListener('click', () => selectBrandChapter(idx));
+  btn.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+      event.preventDefault();
+      selectBrandChapter((idx + 1) % chapterButtons.length, true);
+    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      selectBrandChapter((idx - 1 + chapterButtons.length) % chapterButtons.length, true);
+    } else if (event.key === 'Home') {
+      event.preventDefault();
+      selectBrandChapter(0, true);
+    } else if (event.key === 'End') {
+      event.preventDefault();
+      selectBrandChapter(chapterButtons.length - 1, true);
+    }
+  });
+});
 
 if (canvas) {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
   const initThreeScene = async () => {
     const THREE = await import('three');
-    const { RoomEnvironment } = await import('three/addons/environments/RoomEnvironment.js');
 
-    // Software WebGL probe per Three.js production directive
+    // Detect software WebGL & low-power mobile devices
     const isSoftwareGl = (() => {
       try {
         const probe = document.createElement('canvas').getContext('webgl2');
@@ -26,155 +97,123 @@ if (canvas) {
       }
     })();
 
+    const isMobileViewport = window.innerWidth < 768 || isCoarsePointer;
+    const isLowPower =
+      isSoftwareGl ||
+      isMobileViewport ||
+      (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
+      Boolean(navigator.connection && navigator.connection.saveData);
+
     const renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: !isSoftwareGl,
+      antialias: !isSoftwareGl && !isLowPower,
       alpha: true,
-      powerPreference: 'high-performance',
+      powerPreference: isLowPower ? 'default' : 'high-performance',
+      stencil: false,
     });
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+    renderer.shadowMap.enabled = false;
+
+    const maxDpr = isSoftwareGl ? 1 : isLowPower ? 1.25 : 1.75;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 100);
-    camera.position.set(0, 0.25, 7.6);
+    const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 40);
+    camera.position.set(0, 0.15, 7.6);
 
-    // Procedural studio reflection environment
-    const pmremGenerator = new THREE.PMREMGenerator(renderer);
-    const roomEnv = new RoomEnvironment();
-    const envTarget = pmremGenerator.fromScene(roomEnv, 0.04);
-    scene.environment = envTarget.texture;
-    roomEnv.dispose();
-    pmremGenerator.dispose();
+    // Lightweight procedural 64x32 studio environment map (no offscreen PMREM render passes)
+    const createStudioEnvTexture = () => {
+      const w = 64;
+      const h = 32;
+      const data = new Uint8Array(w * h * 4);
+      for (let y = 0; y < h; y++) {
+        const v = y / (h - 1);
+        for (let x = 0; x < w; x++) {
+          const u = x / (w - 1);
+          const idx = (y * w + x) * 4;
+          // Top sky studio band + crisp softbox highlights + dark slate floor
+          const keyBand = Math.exp(-Math.pow((u - 0.28) * 5.2, 2)) * Math.exp(-Math.pow((v - 0.78) * 5.0, 2));
+          const rimBand = Math.exp(-Math.pow((u - 0.76) * 4.5, 2)) * Math.exp(-Math.pow((v - 0.58) * 4.5, 2));
+          const horizon = Math.exp(-Math.pow((v - 0.52) * 3.5, 2)) * 0.35;
 
-    // Three-point studio lighting rig
-    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0b1221, 0.9);
+          const r = Math.min(255, Math.round(14 + horizon * 70 + keyBand * 225 + rimBand * 65));
+          const g = Math.min(255, Math.round(24 + horizon * 105 + keyBand * 235 + rimBand * 165));
+          const b = Math.min(255, Math.round(48 + horizon * 175 + keyBand * 255 + rimBand * 255));
+
+          data[idx] = r;
+          data[idx + 1] = g;
+          data[idx + 2] = b;
+          data[idx + 3] = 255;
+        }
+      }
+      const tex = new THREE.DataTexture(data, w, h, THREE.RGBAFormat);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.magFilter = THREE.LinearFilter;
+      tex.minFilter = THREE.LinearFilter;
+      tex.needsUpdate = true;
+      return tex;
+    };
+
+    const envTexture = createStudioEnvTexture();
+    scene.environment = envTexture;
+
+    // Efficient 3-light studio rig (zero shadows, zero PointLight falloff loops)
+    const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x0b1221, 1.05);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(4.5, 6, 5.5);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.0);
+    keyLight.position.set(4.5, 5.5, 5.2);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.8);
-    rimLight.position.set(-5, -2.5, -4);
+    const rimLight = new THREE.DirectionalLight(0x38bdf8, 1.55);
+    rimLight.position.set(-4.8, -2.0, -3.5);
     scene.add(rimLight);
 
-    const accentPoint = new THREE.PointLight(0x2563eb, 4.5, 18, 1.6);
-    accentPoint.position.set(2.4, -1.8, 3.2);
-    scene.add(accentPoint);
-
-    // Composite 8-part procedural architectural assembly ("Digital Experience Core")
+    // Root sculpture group
     const rootGroup = new THREE.Group();
     scene.add(rootGroup);
 
-    // Materials with contrasting roughness & metalness (>= 0.25 delta)
-    const titaniumDarkMat = new THREE.MeshStandardMaterial({
-      color: 0x0f1b33,
-      metalness: 0.88,
-      roughness: 0.22,
+    // Shared materials (single-pass MeshStandardMaterial — no expensive transmission pass)
+    const titaniumMat = new THREE.MeshStandardMaterial({
+      color: 0x101c36,
+      metalness: 0.84,
+      roughness: 0.24,
     });
 
-    const cobaltAlloyMat = new THREE.MeshPhysicalMaterial({
+    const cobaltMat = new THREE.MeshStandardMaterial({
       color: 0x2563eb,
-      metalness: 0.55,
-      roughness: 0.16,
-      clearcoat: 0.9,
-      clearcoatRoughness: 0.12,
+      metalness: 0.48,
+      roughness: 0.18,
+      emissive: 0x0b1e4d,
+      emissiveIntensity: 0.35,
     });
 
-    const crystalCoreMat = new THREE.MeshPhysicalMaterial({
+    const coreGlowMat = new THREE.MeshStandardMaterial({
       color: 0x60a5fa,
-      metalness: 0.1,
-      roughness: 0.08,
-      transmission: isSoftwareGl ? 0 : 0.72,
-      transparent: true,
-      opacity: isSoftwareGl ? 0.55 : 0.92,
-      ior: 1.55,
-      thickness: 1.2,
-      clearcoat: 1.0,
+      metalness: 0.22,
+      roughness: 0.14,
+      emissive: 0x1d4ed8,
+      emissiveIntensity: 0.45,
     });
 
-    const brushedSilverMat = new THREE.MeshStandardMaterial({
+    const brushedSteelMat = new THREE.MeshStandardMaterial({
       color: 0xcbd5e1,
-      metalness: 0.9,
-      roughness: 0.28,
+      metalness: 0.88,
+      roughness: 0.26,
     });
 
-    const matteSlateMat = new THREE.MeshStandardMaterial({
+    const slatePlateMat = new THREE.MeshStandardMaterial({
       color: 0x1e293b,
-      metalness: 0.2,
-      roughness: 0.65,
+      metalness: 0.25,
+      roughness: 0.58,
     });
 
-    // 1. Primary beveled octagonal architectural housing
-    const octShape = new THREE.Shape();
-    const octRadius = 1.08;
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-      const x = Math.cos(a) * octRadius;
-      const y = Math.sin(a) * octRadius;
-      if (i === 0) octShape.moveTo(x, y);
-      else octShape.lineTo(x, y);
-    }
-    octShape.closePath();
-
-    const holePath = new THREE.Path();
-    const holeRadius = 0.66;
-    for (let i = 0; i < 8; i++) {
-      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
-      const x = Math.cos(a) * holeRadius;
-      const y = Math.sin(a) * holeRadius;
-      if (i === 0) holePath.moveTo(x, y);
-      else holePath.lineTo(x, y);
-    }
-    holePath.closePath();
-    octShape.holes.push(holePath);
-
-    const frameGeo = new THREE.ExtrudeGeometry(octShape, {
-      depth: 0.28,
-      bevelEnabled: true,
-      bevelThickness: 0.06,
-      bevelSize: 0.05,
-      bevelSegments: 3,
-    });
-    frameGeo.center();
-    const primaryFrame = new THREE.Mesh(frameGeo, titaniumDarkMat);
-    rootGroup.add(primaryFrame);
-
-    // 2. Inner crystalline core polyhedron
-    const coreGeo = new THREE.IcosahedronGeometry(0.56, 0);
-    const coreCrystal = new THREE.Mesh(coreGeo, crystalCoreMat);
-    rootGroup.add(coreCrystal);
-
-    // 3. Precision wireframe cage around core
-    const cageGeo = new THREE.IcosahedronGeometry(0.76, 1);
-    const cageEdges = new THREE.EdgesGeometry(cageGeo);
-    const cageMat = new THREE.LineBasicMaterial({
-      color: 0x93c5fd,
-      transparent: true,
-      opacity: 0.55,
-    });
-    const coreCage = new THREE.LineSegments(cageEdges, cageMat);
-    rootGroup.add(coreCage);
-
-    // 4. Outer precision gyroscope ring
-    const ringGeo = new THREE.TorusGeometry(1.72, 0.036, 16, 84);
-    const outerRing = new THREE.Mesh(ringGeo, brushedSilverMat);
-    outerRing.rotation.x = Math.PI * 0.34;
-    outerRing.rotation.y = Math.PI * 0.14;
-    rootGroup.add(outerRing);
-
-    // 5. Secondary tilted cobalt orbital ring
-    const innerRingGeo = new THREE.TorusGeometry(1.42, 0.028, 16, 72);
-    const innerRing = new THREE.Mesh(innerRingGeo, cobaltAlloyMat);
-    innerRing.rotation.x = -Math.PI * 0.28;
-    innerRing.rotation.z = Math.PI * 0.22;
-    rootGroup.add(innerRing);
-
-    // 6-8. Three articulated floating interface planes (beveled UI slabs)
-    const createPlate = (w, h, d) => {
+    // Helper for rounded beveled interface slab geometry
+    const bevelSegments = isLowPower ? 1 : 2;
+    const createPlateGeometry = (w, h, d) => {
       const s = new THREE.Shape();
       const hw = w / 2;
       const hh = h / 2;
@@ -188,72 +227,138 @@ if (canvas) {
       s.quadraticCurveTo(-hw, hh, -hw, hh - r);
       s.lineTo(-hw, -hh + r);
       s.quadraticCurveTo(-hw, -hh, -hw + r, -hh);
-      const g = new THREE.ExtrudeGeometry(s, {
+      const geo = new THREE.ExtrudeGeometry(s, {
         depth: d,
         bevelEnabled: true,
         bevelThickness: 0.02,
         bevelSize: 0.02,
-        bevelSegments: 2,
+        bevelSegments,
       });
-      g.center();
-      return g;
+      geo.center();
+      return geo;
     };
 
-    const platePrimaryGeo = createPlate(1.05, 0.68, 0.05);
-    const plateSecondaryGeo = createPlate(0.76, 0.5, 0.04);
+    // MODULE 0: About IZI DEV — Central Octagonal Housing + Crystalline Core
+    const aboutModule = new THREE.Group();
+    const octShape = new THREE.Shape();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+      const x = Math.cos(a) * 1.04;
+      const y = Math.sin(a) * 1.04;
+      if (i === 0) octShape.moveTo(x, y);
+      else octShape.lineTo(x, y);
+    }
+    octShape.closePath();
 
-    const plateA = new THREE.Group();
-    const plateAMesh = new THREE.Mesh(platePrimaryGeo, matteSlateMat);
-    const plateAStrip = new THREE.Mesh(
-      new THREE.BoxGeometry(0.76, 0.09, 0.07),
-      cobaltAlloyMat
-    );
-    plateAStrip.position.set(-0.06, 0.16, 0.02);
-    plateA.add(plateAMesh, plateAStrip);
-    plateA.position.set(1.45, 0.72, 0.62);
-    plateA.rotation.set(-0.18, -0.45, 0.08);
-    rootGroup.add(plateA);
+    const holePath = new THREE.Path();
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2 + Math.PI / 8;
+      const x = Math.cos(a) * 0.65;
+      const y = Math.sin(a) * 0.65;
+      if (i === 0) holePath.moveTo(x, y);
+      else holePath.lineTo(x, y);
+    }
+    holePath.closePath();
+    octShape.holes.push(holePath);
 
-    const plateB = new THREE.Group();
-    const plateBMesh = new THREE.Mesh(plateSecondaryGeo, titaniumDarkMat);
-    const plateBBar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.46, 0.07, 0.06),
-      brushedSilverMat
-    );
-    plateBBar.position.set(0, -0.06, 0.02);
-    plateB.add(plateBMesh, plateBBar);
-    plateB.position.set(-1.52, -0.62, 0.48);
-    plateB.rotation.set(0.22, 0.48, -0.1);
-    rootGroup.add(plateB);
-
-    const plateC = new THREE.Group();
-    const plateCMesh = new THREE.Mesh(plateSecondaryGeo, cobaltAlloyMat);
-    plateC.add(plateCMesh);
-    plateC.position.set(-1.28, 0.95, -0.52);
-    plateC.rotation.set(0.15, 0.36, 0.12);
-    rootGroup.add(plateC);
-
-    // Instanced spatial lattice nodes (36 nodes)
-    const nodeGeo = new THREE.OctahedronGeometry(0.042, 0);
-    const nodeMat = new THREE.MeshStandardMaterial({
-      color: 0x60a5fa,
-      metalness: 0.4,
-      roughness: 0.3,
+    const frameGeo = new THREE.ExtrudeGeometry(octShape, {
+      depth: 0.24,
+      bevelEnabled: true,
+      bevelThickness: 0.045,
+      bevelSize: 0.04,
+      bevelSegments,
     });
-    const nodeCount = 36;
+    frameGeo.center();
+
+    const primaryFrame = new THREE.Mesh(frameGeo, titaniumMat.clone());
+    const coreCrystal = new THREE.Mesh(new THREE.IcosahedronGeometry(0.52, 0), coreGlowMat.clone());
+    const cageGeo = new THREE.IcosahedronGeometry(0.72, 0);
+    const cageEdges = new THREE.EdgesGeometry(cageGeo);
+    cageGeo.dispose();
+    const coreCage = new THREE.LineSegments(
+      cageEdges,
+      new THREE.LineBasicMaterial({ color: 0x93c5fd, transparent: true, opacity: 0.55 })
+    );
+    aboutModule.add(primaryFrame, coreCrystal, coreCage);
+    rootGroup.add(aboutModule);
+
+    // MODULE 1: Our Services — Right Interface Architecture Slab
+    const servicesModule = new THREE.Group();
+    const platePrimaryGeo = createPlateGeometry(1.06, 0.68, 0.05);
+    const plateSecondaryGeo = createPlateGeometry(0.76, 0.5, 0.04);
+
+    const servicesSlab = new THREE.Mesh(platePrimaryGeo, slatePlateMat.clone());
+    const servicesAccentBar = new THREE.Mesh(new THREE.BoxGeometry(0.74, 0.09, 0.07), cobaltMat.clone());
+    servicesAccentBar.position.set(-0.06, 0.16, 0.02);
+    const servicesDetailBar = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.05, 0.06), brushedSteelMat.clone());
+    servicesDetailBar.position.set(-0.14, -0.02, 0.02);
+    servicesModule.add(servicesSlab, servicesAccentBar, servicesDetailBar);
+    servicesModule.position.set(1.42, 0.62, 0.58);
+    servicesModule.rotation.set(-0.16, -0.42, 0.06);
+    rootGroup.add(servicesModule);
+
+    // MODULE 2: Our Approach — Precision Orbital Rings
+    const approachModule = new THREE.Group();
+    const tubularSegs = isLowPower ? 44 : 60;
+    const radialSegs = isLowPower ? 8 : 12;
+    const outerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.66, 0.034, radialSegs, tubularSegs),
+      brushedSteelMat.clone()
+    );
+    outerRing.rotation.set(Math.PI * 0.34, Math.PI * 0.14, 0);
+    const innerRing = new THREE.Mesh(
+      new THREE.TorusGeometry(1.38, 0.026, radialSegs, tubularSegs - 8),
+      cobaltMat.clone()
+    );
+    innerRing.rotation.set(-Math.PI * 0.28, 0, Math.PI * 0.22);
+    approachModule.add(outerRing, innerRing);
+    rootGroup.add(approachModule);
+
+    // MODULE 3: Our Work — Left Showcase Portfolio Slab
+    const workModule = new THREE.Group();
+    const workSlab = new THREE.Mesh(plateSecondaryGeo, titaniumMat.clone());
+    const workHeaderBar = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.07, 0.06), brushedSteelMat.clone());
+    workHeaderBar.position.set(0, 0.11, 0.02);
+    const workFooterBar = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.05, 0.06), cobaltMat.clone());
+    workFooterBar.position.set(-0.08, -0.07, 0.02);
+    workModule.add(workSlab, workHeaderBar, workFooterBar);
+    workModule.position.set(-1.46, -0.56, 0.52);
+    workModule.rotation.set(0.2, 0.45, -0.08);
+    rootGroup.add(workModule);
+
+    // MODULE 4: Let's Work Together — Upper Cobalt Beacon Module
+    const contactModule = new THREE.Group();
+    const contactSlab = new THREE.Mesh(plateSecondaryGeo, cobaltMat.clone());
+    const contactSignal = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), brushedSteelMat.clone());
+    contactSignal.position.set(0.24, 0.16, 0.07);
+    contactModule.add(contactSlab, contactSignal);
+    contactModule.position.set(-1.26, 0.92, -0.44);
+    contactModule.rotation.set(0.14, 0.34, 0.1);
+    rootGroup.add(contactModule);
+
+    // Dispose template materials not assigned directly
+    titaniumMat.dispose();
+    cobaltMat.dispose();
+    coreGlowMat.dispose();
+    brushedSteelMat.dispose();
+    slatePlateMat.dispose();
+
+    // Instanced spatial nodes (lightweight count: 12 mobile / 24 desktop)
+    const nodeCount = isLowPower ? 12 : 24;
+    const nodeGeo = new THREE.OctahedronGeometry(0.038, 0);
+    const nodeMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa });
     const nodeInstanced = new THREE.InstancedMesh(nodeGeo, nodeMat, nodeCount);
     const dummy = new THREE.Object3D();
-    const baseNodePositions = [];
     for (let i = 0; i < nodeCount; i++) {
       const phi = Math.acos(1 - (2 * (i + 0.5)) / nodeCount);
       const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-      const rad = 2.25 + (i % 3) * 0.24;
-      const x = rad * Math.sin(phi) * Math.cos(theta);
-      const y = rad * Math.cos(phi) * 0.75;
-      const z = rad * Math.sin(phi) * Math.sin(theta);
-      baseNodePositions.push({ x, y, z, scale: 0.75 + (i % 4) * 0.15 });
-      dummy.position.set(x, y, z);
-      dummy.scale.setScalar(0.75 + (i % 4) * 0.15);
+      const rad = 2.15 + (i % 3) * 0.2;
+      dummy.position.set(
+        rad * Math.sin(phi) * Math.cos(theta),
+        rad * Math.cos(phi) * 0.72,
+        rad * Math.sin(phi) * Math.sin(theta)
+      );
+      dummy.scale.setScalar(0.75 + (i % 3) * 0.2);
       dummy.updateMatrix();
       nodeInstanced.setMatrixAt(i, dummy.matrix);
     }
@@ -261,91 +366,190 @@ if (canvas) {
     nodeInstanced.computeBoundingSphere();
     rootGroup.add(nodeInstanced);
 
-    // Store base positions for exploded-layer inspection toggle
-    const layerTargets = [
-      { obj: primaryFrame, base: new THREE.Vector3(0, 0, 0), explode: new THREE.Vector3(0, 0, -0.45) },
-      { obj: coreCrystal, base: new THREE.Vector3(0, 0, 0), explode: new THREE.Vector3(0, 0, 0.55) },
-      { obj: coreCage, base: new THREE.Vector3(0, 0, 0), explode: new THREE.Vector3(0, 0, 0.2) },
-      { obj: plateA, base: new THREE.Vector3(1.45, 0.72, 0.62), explode: new THREE.Vector3(1.92, 0.98, 0.95) },
-      { obj: plateB, base: new THREE.Vector3(-1.52, -0.62, 0.48), explode: new THREE.Vector3(-1.98, -0.88, 0.88) },
-      { obj: plateC, base: new THREE.Vector3(-1.28, 0.95, -0.52), explode: new THREE.Vector3(-1.72, 1.25, -0.78) },
-    ];
+    // Tag raycastable meshes with their chapter index (0..4)
+    const interactiveMeshes = [];
+    const registerInteractiveModule = (group, chapterIdx, basePos, explodePos) => {
+      group.userData.chapterIndex = chapterIdx;
+      group.userData.basePos = basePos;
+      group.userData.explodePos = explodePos;
+      group.traverse((child) => {
+        if (child.isMesh) {
+          child.userData.chapterIndex = chapterIdx;
+          child.userData.baseEmissive = child.material.emissive ? child.material.emissive.getHex() : 0x000000;
+          child.userData.baseEmissiveIntensity = child.material.emissiveIntensity ?? 0;
+          interactiveMeshes.push(child);
+        }
+      });
+    };
 
+    registerInteractiveModule(aboutModule, 0, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, 0.35));
+    registerInteractiveModule(servicesModule, 1, new THREE.Vector3(1.42, 0.62, 0.58), new THREE.Vector3(1.88, 0.88, 0.92));
+    registerInteractiveModule(approachModule, 2, new THREE.Vector3(0, 0, 0), new THREE.Vector3(0, 0, -0.35));
+    registerInteractiveModule(workModule, 3, new THREE.Vector3(-1.46, -0.56, 0.52), new THREE.Vector3(-1.92, -0.82, 0.88));
+    registerInteractiveModule(contactModule, 4, new THREE.Vector3(-1.26, 0.92, -0.44), new THREE.Vector3(-1.68, 1.22, -0.72));
+
+    const moduleGroups = [aboutModule, servicesModule, approachModule, workModule, contactModule];
+
+    // Pre-allocated animation & raycast helpers (zero GC in loop)
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    const _targetVec = new THREE.Vector3();
+    let hoveredChapter = -1;
     let isExploded = false;
     let explodeMix = 0;
-
-    // Pointer / Touch parallax targets
-    let targetRotX = 0.08;
-    let targetRotY = -0.18;
+    let targetRotX = CHAPTER_ANGLES[0][0];
+    let targetRotY = CHAPTER_ANGLES[0][1];
     let pointerActive = false;
+    let cachedRect = canvas.getBoundingClientRect();
+    let lastRaycastTime = 0;
 
-    const updatePointer = (clientX, clientY) => {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const nx = ((clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((clientY - rect.top) / rect.height) * 2 - 1;
-      targetRotY = THREE.MathUtils.clamp(nx * 0.42, -0.55, 0.55);
-      targetRotX = THREE.MathUtils.clamp(ny * 0.28, -0.35, 0.35);
-      pointerActive = true;
+    const refreshModuleHighlights = () => {
+      moduleGroups.forEach((group, idx) => {
+        const isSelected = idx === currentChapter;
+        const isHovered = idx === hoveredChapter;
+        group.traverse((child) => {
+          if (!child.isMesh || !child.material.emissive) return;
+          if (isSelected || isHovered) {
+            child.material.emissive.setHex(0x2563eb);
+            child.material.emissiveIntensity = isSelected ? 0.65 : 0.45;
+          } else {
+            child.material.emissive.setHex(child.userData.baseEmissive);
+            child.material.emissiveIntensity = child.userData.baseEmissiveIntensity;
+          }
+        });
+      });
+    };
+
+    refreshModuleHighlights();
+
+    onChapterExternalChange = (idx) => {
+      const [rx, ry] = CHAPTER_ANGLES[idx] || CHAPTER_ANGLES[0];
+      targetRotX = rx;
+      targetRotY = ry;
+      pointerActive = false;
+      refreshModuleHighlights();
+      if (prefersReducedMotion) requestRender();
+    };
+
+    const updateRectCache = () => {
+      cachedRect = canvas.getBoundingClientRect();
+    };
+
+    const onScrollInvalidate = () => {
+      cachedRect = null;
+    };
+    window.addEventListener('scroll', onScrollInvalidate, { passive: true });
+
+    const getCanvasRect = () => {
+      if (!cachedRect) cachedRect = canvas.getBoundingClientRect();
+      return cachedRect;
     };
 
     const heroSection = document.getElementById('home');
-    if (heroSection) {
-      heroSection.addEventListener('pointermove', (e) => {
-        updatePointer(e.clientX, e.clientY);
-      }, { passive: true });
-      heroSection.addEventListener('pointerleave', () => {
-        pointerActive = false;
-      }, { passive: true });
-    }
+    const onPointerMove = (event) => {
+      const rect = getCanvasRect();
+      if (!rect.width || !rect.height) return;
+      const nx = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      const ny = ((event.clientY - rect.top) / rect.height) * 2 - 1;
+      targetRotY = THREE.MathUtils.clamp(nx * 0.45, -0.58, 0.58);
+      targetRotX = THREE.MathUtils.clamp(ny * 0.28, -0.34, 0.34);
+      pointerActive = true;
 
-    canvas.addEventListener('click', () => {
+      // Throttle raycasting to ~16Hz while moving over canvas
+      if (event.target === canvas) {
+        const now = performance.now();
+        if (now - lastRaycastTime >= 60) {
+          lastRaycastTime = now;
+          pointerNdc.set(nx, -ny);
+          raycaster.setFromCamera(pointerNdc, camera);
+          const hits = raycaster.intersectObjects(interactiveMeshes, false);
+          const nextHover = hits.length > 0 ? hits[0].object.userData.chapterIndex : -1;
+          if (nextHover !== hoveredChapter) {
+            hoveredChapter = nextHover;
+            canvas.style.cursor = hoveredChapter >= 0 ? 'pointer' : 'grab';
+            refreshModuleHighlights();
+            if (prefersReducedMotion) requestRender();
+          }
+        }
+      }
+    };
+
+    const onPointerLeave = () => {
+      pointerActive = false;
+      if (hoveredChapter !== -1) {
+        hoveredChapter = -1;
+        canvas.style.cursor = 'grab';
+        refreshModuleHighlights();
+      }
+    };
+
+    const onCanvasClick = (event) => {
+      const rect = getCanvasRect();
+      if (!rect.width || !rect.height) return;
+      pointerNdc.x = ((event.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerNdc.y = -((event.clientY - rect.top) / rect.height) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(interactiveMeshes, false);
+      if (hits.length > 0) {
+        const clickedChapter = hits[0].object.userData.chapterIndex;
+        selectBrandChapter(clickedChapter);
+      } else {
+        // Clicking empty space cycles smoothly to next brand chapter
+        selectBrandChapter((currentChapter + 1) % CHAPTER_LABELS.length);
+      }
+    };
+
+    const onToggleStructure = () => {
       isExploded = !isExploded;
       if (toggleStructureBtn) {
         toggleStructureBtn.setAttribute('aria-pressed', String(isExploded));
-        toggleStructureBtn.textContent = isExploded ? 'Assemble Structure' : 'Inspect Layers';
+        toggleStructureBtn.textContent = isExploded ? 'Assemble View' : 'Explode View';
       }
       if (prefersReducedMotion) requestRender();
-    });
+    };
 
+    if (heroSection) {
+      heroSection.addEventListener('pointermove', onPointerMove, { passive: true });
+      heroSection.addEventListener('pointerleave', onPointerLeave, { passive: true });
+    }
+    canvas.addEventListener('click', onCanvasClick);
     if (toggleStructureBtn) {
-      toggleStructureBtn.addEventListener('click', () => {
-        isExploded = !isExploded;
-        toggleStructureBtn.setAttribute('aria-pressed', String(isExploded));
-        toggleStructureBtn.textContent = isExploded ? 'Assemble Structure' : 'Inspect Layers';
-        if (prefersReducedMotion) requestRender();
-      });
+      toggleStructureBtn.addEventListener('click', onToggleStructure);
     }
 
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const width = Math.max(parent.clientWidth, 260);
-      const height = Math.max(parent.clientHeight, 260);
+      const width = Math.max(parent.clientWidth, 240);
+      const height = Math.max(parent.clientHeight, 240);
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       renderer.setSize(width, height, false);
-      // Adjust camera distance slightly on narrow viewports so full sculpture fits cleanly
-      camera.position.z = width < 440 ? 9.2 : 7.6;
+      camera.position.z = width < 440 ? 9.0 : 7.6;
+      updateRectCache();
     };
 
     resize();
+    let resizeObserver = null;
     if ('ResizeObserver' in window && canvas.parentElement) {
-      const ro = new ResizeObserver(() => {
+      resizeObserver = new ResizeObserver(() => {
         resize();
         if (prefersReducedMotion) requestRender();
       });
-      ro.observe(canvas.parentElement);
+      resizeObserver.observe(canvas.parentElement);
     } else {
       window.addEventListener('resize', resize);
     }
 
+    // Visibility + Viewport pause management
     let frameId = 0;
     let renderBusy = false;
     let renderDirty = false;
+    let heroVisible = true;
+    let tabVisible = !document.hidden;
     let lastTime = performance.now();
     let elapsed = 0;
-    const _targetVec = new THREE.Vector3();
+    let lastMobileDraw = 0;
 
     function afterDraw(cb) {
       const gl = renderer.getContext();
@@ -372,30 +576,33 @@ if (canvas) {
       const targetExplode = isExploded ? 1 : 0;
       explodeMix = prefersReducedMotion
         ? targetExplode
-        : THREE.MathUtils.damp(explodeMix, targetExplode, 5.5, dt);
+        : THREE.MathUtils.damp(explodeMix, targetExplode, 5.8, dt);
 
-      layerTargets.forEach((item) => {
-        _targetVec.lerpVectors(item.base, item.explode, explodeMix);
-        item.obj.position.copy(_targetVec);
+      moduleGroups.forEach((group, idx) => {
+        const floatY =
+          !prefersReducedMotion && idx !== 0 && idx !== 2
+            ? Math.sin(elapsed * 1.15 + idx * 1.4) * 0.045
+            : 0;
+        const selectedPop = idx === currentChapter && idx !== 0 ? 0.14 : 0;
+        _targetVec.lerpVectors(group.userData.basePos, group.userData.explodePos, explodeMix);
+        group.position.set(_targetVec.x, _targetVec.y + floatY, _targetVec.z + selectedPop);
       });
 
       if (!prefersReducedMotion) {
-        const idleY = pointerActive ? targetRotY : Math.sin(elapsed * 0.45) * 0.22;
-        const idleX = pointerActive ? targetRotX : Math.cos(elapsed * 0.35) * 0.08 + 0.06;
-        rootGroup.rotation.y = THREE.MathUtils.damp(rootGroup.rotation.y, idleY, 4.2, dt);
-        rootGroup.rotation.x = THREE.MathUtils.damp(rootGroup.rotation.x, idleX, 4.2, dt);
+        const [chapterX, chapterY] = CHAPTER_ANGLES[currentChapter] || CHAPTER_ANGLES[0];
+        const idleY = pointerActive ? targetRotY : chapterY + Math.sin(elapsed * 0.45) * 0.14;
+        const idleX = pointerActive ? targetRotX : chapterX + Math.cos(elapsed * 0.35) * 0.06;
+        rootGroup.rotation.y = THREE.MathUtils.damp(rootGroup.rotation.y, idleY, 4.5, dt);
+        rootGroup.rotation.x = THREE.MathUtils.damp(rootGroup.rotation.x, idleX, 4.5, dt);
 
-        coreCrystal.rotation.y += dt * 0.48;
-        coreCrystal.rotation.x += dt * 0.22;
-        coreCage.rotation.y -= dt * 0.25;
-        outerRing.rotation.z += dt * 0.16;
-        innerRing.rotation.y -= dt * 0.24;
-
-        plateA.position.y += Math.sin(elapsed * 1.4) * 0.035;
-        plateB.position.y += Math.cos(elapsed * 1.25) * 0.035;
-        plateC.position.y += Math.sin(elapsed * 1.1 + 1.2) * 0.03;
+        coreCrystal.rotation.y += dt * 0.42;
+        coreCrystal.rotation.x += dt * 0.18;
+        coreCage.rotation.y -= dt * 0.22;
+        outerRing.rotation.z += dt * 0.14;
+        innerRing.rotation.y -= dt * 0.2;
       } else {
-        rootGroup.rotation.set(0.08, -0.22, 0);
+        const [chapterX, chapterY] = CHAPTER_ANGLES[currentChapter] || CHAPTER_ANGLES[0];
+        rootGroup.rotation.set(chapterX, chapterY, 0);
       }
     };
 
@@ -418,67 +625,118 @@ if (canvas) {
       });
     }
 
-    // Track hero visibility so off-screen WebGL pauses cleanly
-    let heroVisible = true;
-    if ('IntersectionObserver' in window && heroSection) {
-      const visObserver = new IntersectionObserver(
-        (entries) => {
-          const wasVisible = heroVisible;
-          heroVisible = entries[0]?.isIntersecting ?? true;
-          if (heroVisible && !wasVisible && !prefersReducedMotion) {
-            lastTime = performance.now();
-            tick();
-          }
-        },
-        { threshold: 0.05 }
-      );
-      visObserver.observe(heroSection);
-    }
+    const startLoopIfActive = () => {
+      if (prefersReducedMotion || !heroVisible || !tabVisible || frameId) return;
+      lastTime = performance.now();
+      tick();
+    };
+
+    const stopLoop = () => {
+      if (frameId) {
+        cancelAnimationFrame(frameId);
+        clearTimeout(frameId);
+        frameId = 0;
+      }
+    };
 
     function tick() {
-      if (!heroVisible && !prefersReducedMotion) return;
+      if (!heroVisible || !tabVisible || prefersReducedMotion) {
+        frameId = 0;
+        return;
+      }
+
       const now = performance.now();
+      // Pace mobile idle rendering (~33ms = 30fps) when pointer is inactive to save battery
+      if (isLowPower && !pointerActive && now - lastMobileDraw < 32) {
+        frameId = requestAnimationFrame(tick);
+        return;
+      }
+      lastMobileDraw = now;
+
       const dt = Math.min((now - lastTime) / 1000, 0.05);
       lastTime = now;
 
       stepScene(dt);
       renderer.render(scene, camera);
 
-      if (prefersReducedMotion) return;
       if (isSoftwareGl) afterDraw(tick);
       else frameId = requestAnimationFrame(tick);
     }
 
+    let visObserver = null;
+    if ('IntersectionObserver' in window && heroSection) {
+      visObserver = new IntersectionObserver(
+        (entries) => {
+          heroVisible = entries[0]?.isIntersecting ?? true;
+          if (heroVisible) startLoopIfActive();
+          else stopLoop();
+        },
+        { threshold: 0.05 }
+      );
+      visObserver.observe(heroSection);
+    }
+
+    const onVisibilityChange = () => {
+      tabVisible = !document.hidden;
+      if (tabVisible) startLoopIfActive();
+      else stopLoop();
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
     if (prefersReducedMotion) {
       requestRender();
     } else {
-      tick();
+      startLoopIfActive();
     }
 
-    window.addEventListener('beforeunload', () => {
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
-      envTarget.dispose();
+    // Complete GPU + event listener disposal to prevent memory leaks
+    const cleanup = () => {
+      stopLoop();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.removeEventListener('scroll', onScrollInvalidate);
+      window.removeEventListener('resize', resize);
+      if (heroSection) {
+        heroSection.removeEventListener('pointermove', onPointerMove);
+        heroSection.removeEventListener('pointerleave', onPointerLeave);
+      }
+      canvas.removeEventListener('click', onCanvasClick);
+      if (toggleStructureBtn) {
+        toggleStructureBtn.removeEventListener('click', onToggleStructure);
+      }
+      resizeObserver?.disconnect();
+      visObserver?.disconnect();
+
+      scene.traverse((obj) => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach((m) => m.dispose());
+          else obj.material.dispose();
+        }
+      });
+      envTexture.dispose();
       renderer.dispose();
-    });
+    };
+
+    window.addEventListener('pagehide', cleanup, { once: true });
   };
 
-  // Fallback 3D-projected wireframe polyhedron on 2D Canvas if WebGL or CDN fails
+  // Fallback 3D-projected interactive sculpture on 2D Canvas (if WebGL or CDN unavailable)
   const initFallback2D = () => {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    let angleY = -0.35;
-    let angleX = 0.22;
-    let targetY = -0.35;
-    let targetX = 0.22;
+    let angleY = CHAPTER_ANGLES[0][1];
+    let angleX = CHAPTER_ANGLES[0][0];
+    let targetY = angleY;
+    let targetX = angleX;
     let isExploded = false;
     let explodeScale = 1;
+    let rafId = 0;
 
     const vertices = [
       [-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1],
       [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1],
-      [0, -1.45, 0], [0, 1.45, 0], [-1.45, 0, 0], [1.45, 0, 0],
+      [0, -1.4, 0], [0, 1.4, 0], [-1.4, 0, 0], [1.4, 0, 0],
     ];
     const edges = [
       [0, 1], [1, 2], [2, 3], [3, 0],
@@ -490,10 +748,16 @@ if (canvas) {
       [11, 1], [11, 2], [11, 5], [11, 6],
     ];
 
+    onChapterExternalChange = (idx) => {
+      const [rx, ry] = CHAPTER_ANGLES[idx] || CHAPTER_ANGLES[0];
+      targetX = rx * 1.4;
+      targetY = ry * 1.4;
+    };
+
     const resize = () => {
       const parent = canvas.parentElement;
       if (!parent) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = parent.clientWidth * dpr;
       canvas.height = parent.clientHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -512,28 +776,33 @@ if (canvas) {
       }, { passive: true });
     }
 
-    const toggle = () => {
-      isExploded = !isExploded;
-      if (toggleStructureBtn) {
+    canvas.addEventListener('click', () => {
+      selectBrandChapter((currentChapter + 1) % CHAPTER_LABELS.length);
+    });
+    if (toggleStructureBtn) {
+      toggleStructureBtn.addEventListener('click', () => {
+        isExploded = !isExploded;
         toggleStructureBtn.setAttribute('aria-pressed', String(isExploded));
-        toggleStructureBtn.textContent = isExploded ? 'Assemble Structure' : 'Inspect Layers';
-      }
-    };
-    canvas.addEventListener('click', toggle);
-    if (toggleStructureBtn) toggleStructureBtn.addEventListener('click', toggle);
+        toggleStructureBtn.textContent = isExploded ? 'Assemble View' : 'Explode View';
+      });
+    }
 
     const draw = () => {
+      if (document.hidden) {
+        rafId = 0;
+        return;
+      }
       const parent = canvas.parentElement;
       if (!parent) return;
       const w = parent.clientWidth;
       const h = parent.clientHeight;
       ctx.clearRect(0, 0, w, h);
 
-      angleY += (targetY - angleY) * 0.06 + (prefersReducedMotion ? 0 : 0.004);
-      angleX += (targetX - angleX) * 0.06;
-      explodeScale += ((isExploded ? 1.24 : 1) - explodeScale) * 0.08;
+      angleY += (targetY - angleY) * 0.07 + (prefersReducedMotion ? 0 : 0.004);
+      angleX += (targetX - angleX) * 0.07;
+      explodeScale += ((isExploded ? 1.2 : 1) - explodeScale) * 0.08;
 
-      const scale = Math.min(w, h) * 0.24 * explodeScale;
+      const scale = Math.min(w, h) * 0.25 * explodeScale;
       const cx = w * 0.5;
       const cy = h * 0.5;
       const cosY = Math.cos(angleY);
@@ -547,14 +816,14 @@ if (canvas) {
         const y2 = vy * cosX - z1 * sinX;
         const z2 = vy * sinX + z1 * cosX;
         const depth = 4.2 / (4.2 - z2);
-        return [cx + x1 * scale * depth, cy + y2 * scale * depth, z2];
+        return [cx + x1 * scale * depth, cy + y2 * scale * depth];
       });
 
       ctx.lineWidth = 1.4;
       edges.forEach(([a, b], idx) => {
         const p1 = projected[a];
         const p2 = projected[b];
-        ctx.strokeStyle = idx < 12 ? 'rgba(96, 165, 250, 0.78)' : 'rgba(56, 189, 248, 0.36)';
+        ctx.strokeStyle = idx < 12 ? 'rgba(96, 165, 250, 0.8)' : 'rgba(56, 189, 248, 0.38)';
         ctx.beginPath();
         ctx.moveTo(p1[0], p1[1]);
         ctx.lineTo(p2[0], p2[1]);
@@ -568,8 +837,12 @@ if (canvas) {
         ctx.fill();
       });
 
-      if (!prefersReducedMotion) requestAnimationFrame(draw);
+      if (!prefersReducedMotion) rafId = requestAnimationFrame(draw);
     };
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !rafId && !prefersReducedMotion) draw();
+    });
     draw();
   };
 

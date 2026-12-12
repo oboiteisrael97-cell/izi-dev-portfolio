@@ -318,14 +318,20 @@ button:focus-visible,
   position: relative;
 }
 
-.canvas-shell {
-  position: relative;
-  height: 500px;
+.studio-shell {
   border-radius: var(--radius-lg);
-  background: radial-gradient(circle at 50% 45%, #122142 0%, #091020 75%);
+  background: var(--bg-navy);
   border: 1px solid var(--line-dark);
   overflow: hidden;
-  box-shadow: 0 32px 72px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.42);
+}
+
+.canvas-shell {
+  position: relative;
+  height: 360px;
+  background: radial-gradient(circle at 50% 45%, #132448 0%, #091020 78%);
+  border-bottom: 1px solid var(--line-dark);
+  overflow: hidden;
 }
 
 #heroCanvas3D {
@@ -340,11 +346,36 @@ button:focus-visible,
   cursor: grabbing;
 }
 
+.canvas-top-hud {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.canvas-module-badge {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sky);
+  background: rgba(7, 11, 20, 0.84);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
 .canvas-hud {
   position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -360,11 +391,11 @@ button:focus-visible,
 
 .canvas-toggle {
   pointer-events: auto;
-  background: rgba(15, 23, 42, 0.86);
+  background: rgba(15, 23, 42, 0.88);
   color: #e2e8f0;
   border: 1px solid rgba(148, 163, 184, 0.28);
   border-radius: 6px;
-  padding: 8px 14px;
+  padding: 6px 12px;
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
@@ -373,6 +404,106 @@ button:focus-visible,
 
 .canvas-toggle:hover {
   border-color: var(--sky);
+  color: #ffffff;
+}
+
+.studio-dock {
+  background: var(--bg-navy);
+}
+
+.studio-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.studio-tab {
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-dark);
+  padding: 11px 8px;
+  min-height: 44px;
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+}
+
+.studio-tab:last-child {
+  border-right: 0;
+}
+
+.studio-tab span {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-weight: 800;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.studio-tab:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #e2e8f0;
+}
+
+.studio-tab.is-active {
+  background: rgba(37, 99, 235, 0.18);
+  color: #ffffff;
+}
+
+.studio-tab.is-active span {
+  color: var(--sky);
+}
+
+.studio-info-body {
+  padding: 18px 20px;
+  min-height: 118px;
+}
+
+.studio-info-panel strong {
+  display: block;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  margin-bottom: 6px;
+}
+
+.studio-info-panel p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cbd5e1;
+}
+
+.studio-meta {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #93c5fd;
+  font-weight: 500;
+}
+
+.studio-links {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.studio-links a {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--sky);
+  transition: color 0.18s var(--ease);
+}
+
+.studio-links a:hover {
   color: #ffffff;
 }
 
@@ -1745,7 +1876,23 @@ button:focus-visible,
   }
 
   .canvas-shell {
-    height: 340px;
+    height: 270px;
+  }
+
+  .studio-tabs {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .studio-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 4px;
+    font-size: 11px;
+  }
+
+  .studio-info-body {
+    padding: 16px;
+    min-height: 0;
   }
 
   .services-section,

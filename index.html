@@ -80,11 +80,79 @@
         </div>
 
         <div class="hero-visual-stage">
-          <div class="canvas-shell">
-            <canvas id="heroCanvas3D" aria-label="Interactive 3D architectural model representing IZI DEV digital engineering"></canvas>
-            <div class="canvas-hud">
-              <span class="canvas-hint">Move pointer or tap to interact</span>
-              <button class="canvas-toggle" id="toggle3dStructure" type="button" aria-pressed="false">Inspect Layers</button>
+          <div class="studio-shell">
+            <div class="canvas-shell">
+              <div class="canvas-top-hud">
+                <span class="canvas-module-badge" id="active3dModuleLabel">01 &mdash; ABOUT IZI DEV</span>
+                <button class="canvas-toggle" id="toggle3dStructure" type="button" aria-pressed="false">Explode View</button>
+              </div>
+              <canvas id="heroCanvas3D" aria-label="Interactive 3D IZI DEV brand studio sculpture. Click modules or use the 01 to 05 tabs below to explore."></canvas>
+              <div class="canvas-hud">
+                <span class="canvas-hint">Drag, tap 3D modules, or select 01&ndash;05 below</span>
+              </div>
+            </div>
+
+            <div class="studio-dock">
+              <div class="studio-tabs" role="tablist" aria-label="Explore IZI DEV in 3D">
+                <button class="studio-tab is-active" type="button" role="tab" aria-selected="true" data-chapter="0">
+                  <span>01</span> About
+                </button>
+                <button class="studio-tab" type="button" role="tab" aria-selected="false" data-chapter="1">
+                  <span>02</span> Services
+                </button>
+                <button class="studio-tab" type="button" role="tab" aria-selected="false" data-chapter="2">
+                  <span>03</span> Approach
+                </button>
+                <button class="studio-tab" type="button" role="tab" aria-selected="false" data-chapter="3">
+                  <span>04</span> Work
+                </button>
+                <button class="studio-tab" type="button" role="tab" aria-selected="false" data-chapter="4">
+                  <span>05</span> Start
+                </button>
+              </div>
+
+              <div class="studio-info-body">
+                <div class="studio-info-panel is-active" role="tabpanel" data-chapter-panel="0">
+                  <strong>01 &mdash; ABOUT IZI DEV</strong>
+                  <p>IZI DEV is a web development and digital solutions brand that helps businesses build a professional digital presence through functional, engaging digital products.</p>
+                  <div class="studio-meta">Values: Creativity &middot; Precision &middot; Innovation &middot; Reliability &middot; Functionality &middot; Attention to detail</div>
+                </div>
+
+                <div class="studio-info-panel" role="tabpanel" data-chapter-panel="1" hidden>
+                  <strong>02 &mdash; OUR SERVICES</strong>
+                  <p>Website Design and Development &middot; Business Websites &middot; School Websites &middot; Web Applications &middot; Digital Solutions.</p>
+                  <div class="studio-links">
+                    <a href="#services">Explore Services &rarr;</a>
+                  </div>
+                </div>
+
+                <div class="studio-info-panel" role="tabpanel" data-chapter-panel="2" hidden>
+                  <strong>03 &mdash; OUR APPROACH</strong>
+                  <p>Understand client needs &rarr; Plan the right solution &rarr; Design the experience &rarr; Develop &amp; test &rarr; Deliver a polished digital solution.</p>
+                  <div class="studio-links">
+                    <a href="#process">See Full Process &rarr;</a>
+                  </div>
+                </div>
+
+                <div class="studio-info-panel" role="tabpanel" data-chapter-panel="3" hidden>
+                  <strong>04 &mdash; OUR WORK</strong>
+                  <p>Explore ClassTest (online assessment platform) and Greenfield International School (school website concept).</p>
+                  <div class="studio-links">
+                    <a href="https://class-test-six.vercel.app/" target="_blank" rel="noopener noreferrer">ClassTest &nearr;</a>
+                    <a href="https://greenfield-international-school-one.vercel.app/" target="_blank" rel="noopener noreferrer">Greenfield School &nearr;</a>
+                    <a href="#work">All Projects &rarr;</a>
+                  </div>
+                </div>
+
+                <div class="studio-info-panel" role="tabpanel" data-chapter-panel="4" hidden>
+                  <strong>05 &mdash; LET&rsquo;S WORK TOGETHER</strong>
+                  <p>Ready to transform your idea into a reliable, modern website or web application?</p>
+                  <div class="studio-links">
+                    <a href="#contact">Start a Project &rarr;</a>
+                    <a href="mailto:oboiteisrael@gmail.com">oboiteisrael@gmail.com</a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

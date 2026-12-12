@@ -129,3 +129,113 @@ body{background:var(--paper)}
  .impact-point span{font-size:10px}
  .section-block{padding-top:75px;padding-bottom:75px}
 }
+
+
+/* IZI DEV — blue and white visual refresh, inspired by the supplied reference */
+:root{
+ --paper:#f5f8ff;--white:#ffffff;--ink:#101f3d;--muted:#52627d;--line:#dce5f2;
+ --green:#2563eb;--green-dark:#1746b3;--mint:#e8f0ff;--warm:#edf3fc;--accent:#9fc2ff;
+}
+body{background:var(--paper);color:var(--ink)}
+.site-header{border-color:#dce5f2;background:rgba(245,248,255,.96)}
+.brand-mark{background:#eaf1ff;border-color:#bfd2f4}
+.brand-mark span,.brand-word span{color:#2563eb}
+.main-nav a{color:#435574}
+.main-nav a:hover,.footer-col a:hover{color:#2563eb}
+.header-cta,.button-dark{background:#1746b3;color:#fff}
+.header-cta:hover,.button-dark:hover{background:#10398f}
+.hero{position:relative}
+.hero h1{color:#102044}
+.hero h1 em,.section-intro h2 em,.about-copy h2 em,.faq-grid h2 em,.contact-inner h2 em{color:#2563eb}
+.eyebrow,.section-intro .eyebrow{color:#2563eb}
+.eyebrow-line{background:#2563eb}
+.hero-lead,.hero-footnote{color:#52627d}
+.hero-footnote strong{color:#102044}
+.text-link span,.project-title span,.project-link{color:#2563eb}
+.text-link{border-color:#b8c9e4}
+.hero-visual{background:linear-gradient(145deg,#e8f0ff,#d7e6ff);border-color:#c9d9f2;box-shadow:0 24px 65px rgba(26,65,139,.12)}
+.site-preview{border-color:#c8d7ee;box-shadow:0 18px 40px rgba(22,54,111,.13)}
+.preview-site{background:#fff}
+.preview-nav i{background:#2563eb}
+.preview-shape{background:#d9e7ff}
+.shape-inner{border-color:#5b8ce8}
+.floating-proof{border-color:#cfddf2;box-shadow:0 12px 30px rgba(22,54,111,.12)}
+.trust-strip{background:#fff;border-color:#dce5f2}
+.trust-inner>div{border-color:#dce5f2}
+.trust-inner>div>b{color:#2563eb}
+.trust-label{color:#52627d}
+.impact-band{background:#102044;color:#fff;border-color:#102044}
+.impact-heading .eyebrow{color:#9fc2ff}
+.impact-heading h2{color:#fff}
+.impact-heading h2 em{color:#8db5ff}
+.impact-point{border-color:rgba(255,255,255,.16)}
+.impact-point>b{color:#78a7ff}
+.impact-point strong{color:#fff}
+.impact-point span{color:#c0cce1}
+.section-intro>p{color:#52627d}
+.service-card{background:#fff;border:1px solid #dce5f2;box-shadow:0 12px 32px rgba(22,54,111,.055)}
+.service-card-featured{background:#eaf1ff;border-color:#cbdcf8}
+.service-card .card-index span{color:#63738e}
+.service-card h3,.why-grid h3{color:#102044}
+.service-card>p,.service-card li{color:#52627d}
+.service-icon{background:#e8f0ff;border-color:#c8d9f6}
+.service-icon:before,.service-icon b,.service-icon i{border-color:#4c7fe0}
+.work-section{background:#eaf1fb}
+.project-card{background:#fff;border:1px solid #d7e2f2;box-shadow:0 18px 45px rgba(22,54,111,.08)}
+.project-visual{background:#e3edff}
+.project-window{border-color:#c5d7f4}
+.project-visual-foot{color:#526b94}
+.project-visual-foot b,.project-meta span:first-child{color:#2563eb}
+.project-copy>p,.project-problem p,.project-solution p{color:#52627d}
+.project-problem,.project-solution{border-color:#dce5f2}
+.project-problem>b,.project-solution>b{color:#2563eb}
+.tech-row span{background:#edf3ff;color:#315b9f}
+.project-link{border-color:#b7cdf1}
+.project-disclaimer{color:#65748d}
+.portfolio-note{border-color:#cfddf1;background:rgba(255,255,255,.65)}
+.portfolio-note p{color:#52627d}
+.why-grid{background:#fff;border-color:#dce5f2}
+.why-grid article{border-color:#dce5f2}
+.why-grid article>span{color:#2563eb}
+.why-grid p{color:#52627d}
+.about-section{background:#102044;color:#fff}
+.about-art{background:linear-gradient(145deg,#173b7b,#2563eb)}
+.about-art:after{border-color:rgba(255,255,255,.22)}
+.about-kicker,.about-foot{color:#d4e3ff}
+.about-art strong em{color:#a9c8ff}
+.about-copy .eyebrow{color:#a9c8ff}
+.about-copy h2 em{color:#9fc2ff}
+.about-copy>p{color:#d0daeb}
+.about-copy .about-lead{color:#fff}
+.about-copy .text-link{color:#fff;border-color:#6e8dbf}
+.about-copy .text-link span{color:#9fc2ff}
+.process-list{border-color:#dce5f2}
+.process-list article{border-color:#dce5f2}
+.process-list article>span{color:#2563eb}
+.process-list p{color:#52627d}
+.process-list article>b{color:#63738e}
+.faq-section{background:#eaf1fb;border-color:#dce5f2}
+.faq-grid>div:first-child>p,.faq-list details p{color:#52627d}
+.faq-list details,.faq-list details:first-child{border-color:#cbd8eb}
+.faq-list summary span{color:#2563eb}
+.contact-section{background:#dce9ff}
+.contact-inner>div>p{color:#435777}
+.button-light{background:#2563eb;color:#fff}
+.button-light:hover{background:#1746b3}
+.contact-card{background:#fff;border-color:#cbdaf0;box-shadow:0 14px 34px rgba(22,54,111,.08)}
+.contact-card-label,.contact-card>a{color:#2563eb}
+.contact-card p{color:#52627d}
+.contact-card>a{border-color:#dce5f2}
+.contact-card small{color:#65748d}
+.site-footer{background:#0b1730;color:#fff}
+.site-footer .brand-mark{border-color:#536b99;background:#14284d}
+.site-footer .brand-mark span,.site-footer .brand-word span{color:#91b8ff}
+.footer-brand p,.footer-col a,.footer-bottom{color:#c0cce1}
+.footer-col>b{color:#9fc2ff}
+.footer-bottom{border-color:#2a3b5e}
+.footer-bottom a{color:#fff}
+@media(max-width:720px){
+ .main-nav{background:#fff;border-color:#dce5f2;box-shadow:0 12px 25px rgba(16,32,68,.12)}
+ .main-nav a{border-color:#e4ebf5}
+ .hero-visual{box-shadow:0 14px 35px rgba(26,65,139,.1)}
+}

@@ -239,3 +239,19 @@ body{background:var(--paper);color:var(--ink)}
  .main-nav a{border-color:#e4ebf5}
  .hero-visual{box-shadow:0 14px 35px rgba(26,65,139,.1)}
 }
+
+/* Greenfield school website project preview */
+.greenfield-visual{background:linear-gradient(140deg,#e6eee8,#d3e2d7)}
+.greenfield-preview{min-height:280px;background:#f8faf7;color:#193d2c;padding:0 18px 16px;overflow:hidden}
+.greenfield-preview header{height:42px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dce5dd;font-size:7px;gap:8px}
+.greenfield-preview header b{font-size:10px;letter-spacing:.07em;color:#244b37}
+.greenfield-preview header i{display:block;font-size:6px;font-style:normal;letter-spacing:.12em;color:#b18a3b}
+.greenfield-preview header span{font-size:6px;color:#4f6657}
+.greenfield-preview-hero{padding:30px 8px 22px;background:linear-gradient(90deg,rgba(17,52,36,.9),rgba(17,52,36,.48)),url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80") center/cover;color:#fff}
+.greenfield-preview-hero small{font-size:6px;letter-spacing:.15em;color:#e6d5a8}
+.greenfield-preview-hero strong{display:block;font-family:Georgia,serif;font-size:25px;line-height:1.12;margin:12px 0}
+.greenfield-preview-hero strong em{font-weight:400;color:#e8d49e}
+.greenfield-preview-hero p{font-size:8px;color:#f0f2ed}
+.greenfield-preview-hero>span{display:inline-block;margin-top:10px;background:#bd9a50;color:#172f22;padding:8px 10px;font-size:6px;letter-spacing:.08em}
+.greenfield-preview-bottom{display:flex;justify-content:space-around;padding:13px 0;color:#315c43;font-size:8px;letter-spacing:.1em}
+@media(max-width:700px){.greenfield-preview{min-height:230px}.greenfield-preview-hero{padding:22px 8px 18px}.greenfield-preview-hero strong{font-size:21px}.greenfield-preview header span{font-size:5px}}

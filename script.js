@@ -98,9 +98,9 @@ serviceButtons.forEach((btn, idx) => {
   });
 });
 
-// Optimized 3D Perspective Tilt on Showcase Frames (cached rect + rAF batching)
+// Optimized 3D Perspective Tilt on Showcase Surfaces (cached rect + rAF batching)
 if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
-  const tiltTargets = [serviceStageCard, ...document.querySelectorAll('.project-showcase-frame')].filter(Boolean);
+  const tiltTargets = [serviceStageCard, ...document.querySelectorAll('[data-tilt-surface]')].filter(Boolean);
 
   tiltTargets.forEach((el) => {
     let rect = null;
@@ -117,8 +117,8 @@ if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
       if (!rect.width || !rect.height) return;
       const px = (event.clientX - rect.left) / rect.width - 0.5;
       const py = (event.clientY - rect.top) / rect.height - 0.5;
-      rotY = (px * 6.5).toFixed(2);
-      rotX = (-py * 5.5).toFixed(2);
+      rotY = (px * 5.2).toFixed(2);
+      rotX = (-py * 4.2).toFixed(2);
       if (!pending) {
         pending = true;
         requestAnimationFrame(() => {
@@ -132,6 +132,206 @@ if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
       rect = null;
       el.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
     }, { passive: true });
+  });
+}
+
+// Multi-Screenshot Project Showcase Switcher & Full-Resolution Lightbox
+const showcaseRegistry = new Map();
+const projectShowcases = Array.from(document.querySelectorAll('[data-project-showcase]'));
+
+projectShowcases.forEach((showcase) => {
+  const projectKey = showcase.getAttribute('data-project-showcase');
+  const mainImg = showcase.querySelector('[data-main-img]');
+  const fallbackBox = showcase.querySelector('.showcase-fallback');
+  const urlNode = showcase.querySelector('[data-active-url]');
+  const captionNode = showcase.querySelector('[data-active-caption]');
+  const viewButtons = Array.from(showcase.querySelectorAll('[data-view-btn]'));
+  const title = showcase.querySelector('.project-showcase-info h3')?.textContent?.trim() || 'Project';
+  const meta = showcase.querySelector('.project-meta-line')?.textContent?.trim() || '';
+  const liveHref = showcase.querySelector('.project-actions a.btn-primary')?.getAttribute('href') || '#work';
+
+  const views = viewButtons.map((btn) => ({
+    src: btn.dataset.src || '',
+    alt: btn.dataset.alt || '',
+    width: btn.dataset.width || '1280',
+    height: btn.dataset.height || '769',
+    url: btn.dataset.url || '',
+    label: btn.dataset.label || '',
+    caption: btn.dataset.caption || ''
+  }));
+
+  let activeIndex = 0;
+
+  const selectView = (index) => {
+    const view = views[index];
+    if (!view || !mainImg) return;
+    activeIndex = index;
+
+    viewButtons.forEach((btn, idx) => {
+      const active = idx === index;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    if (urlNode) urlNode.textContent = view.url;
+    if (captionNode) {
+      captionNode.innerHTML = '';
+      const strong = document.createElement('strong');
+      strong.textContent = `Previewing ${view.label}: `;
+      captionNode.appendChild(strong);
+      captionNode.appendChild(document.createTextNode(view.caption));
+    }
+
+    if (mainImg.getAttribute('src') !== view.src) {
+      mainImg.style.display = '';
+      if (fallbackBox) fallbackBox.style.display = 'none';
+      if (!prefersReducedMotion) mainImg.classList.add('is-swapping');
+      mainImg.setAttribute('width', view.width);
+      mainImg.setAttribute('height', view.height);
+      mainImg.setAttribute('alt', view.alt);
+      mainImg.setAttribute('src', view.src);
+      requestAnimationFrame(() => {
+        setTimeout(() => mainImg.classList.remove('is-swapping'), 120);
+      });
+    }
+  };
+
+  viewButtons.forEach((btn, idx) => {
+    btn.addEventListener('click', () => selectView(idx));
+    btn.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        const next = (idx + 1) % viewButtons.length;
+        selectView(next);
+        viewButtons[next].focus();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        const prev = (idx - 1 + viewButtons.length) % viewButtons.length;
+        selectView(prev);
+        viewButtons[prev].focus();
+      }
+    });
+  });
+
+  if (projectKey) {
+    showcaseRegistry.set(projectKey, {
+      title,
+      meta,
+      liveHref,
+      views,
+      getActiveIndex: () => activeIndex,
+      selectView
+    });
+  }
+});
+
+// Lightbox Modal Controller
+const lightbox = document.getElementById('projectLightbox');
+const lightboxMeta = document.getElementById('lightboxMeta');
+const lightboxTitle = document.getElementById('lightboxTitle');
+const lightboxLiveLink = document.getElementById('lightboxLiveLink');
+const lightboxUrl = document.getElementById('lightboxUrl');
+const lightboxCounter = document.getElementById('lightboxCounter');
+const lightboxImage = document.getElementById('lightboxImage');
+const lightboxCaption = document.getElementById('lightboxCaption');
+const lightboxThumbs = document.getElementById('lightboxThumbs');
+const lightboxCloseBtn = document.getElementById('lightboxClose');
+const lightboxPrevBtn = document.getElementById('lightboxPrev');
+const lightboxNextBtn = document.getElementById('lightboxNext');
+
+if (lightbox && lightboxImage && lightboxThumbs) {
+  let currentProject = null;
+  let currentSlide = 0;
+  let lastTrigger = null;
+
+  const renderLightboxSlide = (index) => {
+    if (!currentProject) return;
+    const total = currentProject.views.length;
+    currentSlide = (index + total) % total;
+    const view = currentProject.views[currentSlide];
+
+    if (lightboxUrl) lightboxUrl.textContent = view.url;
+    if (lightboxCounter) lightboxCounter.textContent = `${currentSlide + 1} / ${total}`;
+    if (lightboxCaption) lightboxCaption.textContent = `${view.label} — ${view.caption}`;
+
+    lightboxImage.setAttribute('src', view.src);
+    lightboxImage.setAttribute('alt', view.alt);
+    lightboxImage.setAttribute('width', view.width);
+    lightboxImage.setAttribute('height', view.height);
+
+    Array.from(lightboxThumbs.querySelectorAll('.lightbox-thumb-btn')).forEach((btn, idx) => {
+      const active = idx === currentSlide;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+
+    currentProject.selectView(currentSlide);
+  };
+
+  const openLightbox = (projectKey, triggerEl) => {
+    const project = showcaseRegistry.get(projectKey);
+    if (!project) return;
+    currentProject = project;
+    lastTrigger = triggerEl || null;
+
+    if (lightboxMeta) lightboxMeta.textContent = project.meta;
+    if (lightboxTitle) lightboxTitle.textContent = project.title;
+    if (lightboxLiveLink) lightboxLiveLink.setAttribute('href', project.liveHref);
+
+    lightboxThumbs.innerHTML = '';
+    project.views.forEach((view, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lightbox-thumb-btn';
+      btn.setAttribute('role', 'tab');
+      btn.textContent = `${String(idx + 1).padStart(2, '0')} · ${view.label}`;
+      btn.addEventListener('click', () => renderLightboxSlide(idx));
+      lightboxThumbs.appendChild(btn);
+    });
+
+    renderLightboxSlide(project.getActiveIndex());
+    lightbox.hidden = false;
+    document.body.style.overflow = 'hidden';
+    lightboxCloseBtn?.focus();
+  };
+
+  const closeLightbox = () => {
+    if (lightbox.hidden) return;
+    lightbox.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus();
+    }
+    lastTrigger = null;
+  };
+
+  document.querySelectorAll('[data-lightbox-open]').forEach((trigger) => {
+    trigger.addEventListener('click', () => {
+      const key = trigger.getAttribute('data-lightbox-open');
+      if (key) openLightbox(key, trigger);
+    });
+  });
+
+  lightbox.querySelectorAll('[data-lightbox-close]').forEach((el) => {
+    el.addEventListener('click', closeLightbox);
+  });
+
+  lightboxCloseBtn?.addEventListener('click', closeLightbox);
+  lightboxPrevBtn?.addEventListener('click', () => renderLightboxSlide(currentSlide - 1));
+  lightboxNextBtn?.addEventListener('click', () => renderLightboxSlide(currentSlide + 1));
+
+  document.addEventListener('keydown', (event) => {
+    if (lightbox.hidden) return;
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeLightbox();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      renderLightboxSlide(currentSlide - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      renderLightboxSlide(currentSlide + 1);
+    }
   });
 }
 
